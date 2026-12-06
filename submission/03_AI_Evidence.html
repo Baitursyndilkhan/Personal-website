@@ -1,0 +1,277 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>docs/ai-evidence/03_AI_Evidence.md</title>
+<style>body{font:11pt/1.45 'Segoe UI',Arial,sans-serif;max-width:48rem;margin:2rem auto;color:#1b1f24}
+table{border-collapse:collapse;width:100%;font-size:9pt;margin:1em 0}td,th{border:1px solid #999;padding:3px 5px;vertical-align:top}
+th{background:#eee}pre{background:#f5f5f5;padding:.5em;white-space:pre-wrap;font-size:8.5pt}code{font-size:9pt}
+h1{page-break-before:always;border-bottom:2px solid #006b7d}h1:first-of-type{page-break-before:avoid}blockquote{border-left:3px solid #ccc;margin:0;padding-left:1em;color:#333}
+pre.mermaid{background:none}</style>
+<script type="module">import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';mermaid.initialize({startOnLoad:true});</script>
+</head><body><h1>03 — AI Evidence (TSIS #01)</h1>
+<p><strong>Student:</strong> Baitursyn Adilkhan · <strong>Date:</strong> 2026-12-06
+<strong>Vibe-coding platform / tool:</strong> Claude Code, desktop app (Code tab), Windows 11
+<strong>Model:</strong> Claude Opus 5.5 (<code>claude-opus-5-5</code>); project subagents ran on the same model
+<strong>Repository:</strong> https://github.com/Baitursyndilkhan/Personal-website · <strong>Live site:</strong> https://adilkhan-baitursyn.infinityfree.io/</p>
+<h2>How the evidence was collected</h2>
+<ul>
+<li><strong>Prompts:</strong> a <code>UserPromptSubmit</code> hook (<code>.claude/hooks/log_prompt.py</code>, configured in <code>.claude/settings.json</code>) appended every prompt, with a timestamp, to <code>docs/ai-evidence/prompts.jsonl</code>. Prompt #1 was logged by hand because the hook was installed during that first turn. Entries 16–18 in the log are reports that subagents handed back, not prompts I typed. Entry 12 is a screenshot I sent with no text.</li>
+<li><strong>Complete responses:</strong> the full session transcript, including every tool call and the subagent transcripts, was exported with Claude Code's <em>Export</em> function and is attached as the appendix (<code>claude-session-export.zip</code>). Below, each exchange shows the exact prompt and the assistant's complete final answer for that turn. Tool calls are summarised under "What the AI did".</li>
+<li><strong>Context engineering:</strong> I did not rely on vague prompts. The assistant was given:</li>
+<li>the TSIS brief PDF and my KBTU curriculum PDF</li>
+<li><code>AGENTS.md</code>: scope, commands, conventions and acceptance criteria</li>
+<li><code>CLAUDE.md</code>: Claude-specific notes</li>
+<li>the design doc and <code>docs/requirements.md</code></li>
+<li>the repository map in AGENTS.md</li>
+<li>three project skills (<code>add-content</code>, <code>release-check</code>, <code>ai-evidence</code>) and four project subagents (<code>i18n-reviewer</code>, <code>a11y-auditor</code>, <code>requirements-reviewer</code>, <code>test-runner</code>)</li>
+</ul>
+<hr />
+<h2>Exchange 1 — Planning (17:45)</h2>
+<p><strong>Exact prompt</strong> (the brief PDF was attached):</p>
+<blockquote>
+<p>@"Lesson #14 - Software Engineering - TSIS #01.pdf"
+i want to do my personal website according to this tsis i dont want a generic design help me to use claude md files agents anf skill for improving my site also it will be great if we sue template ready frontend designs first suggest me variants also log all the prompts i write now create a work plan</p>
+</blockquote>
+<p><strong>What the AI did:</strong>
+1. Extracted the 55-page brief to text.
+2. Installed and tested the prompt-logging hook, including a check that Kazakh text is stored correctly.
+3. Wrote <code>WORK_PLAN.md</code>.</p>
+<p><strong>Complete response:</strong></p>
+<blockquote>
+<p>I read the TSIS brief and wrote a work plan in WORK_PLAN.md. Prompt logging is set up.</p>
+<p><strong>Your deadline is tonight.</strong> Page 52 of the brief says December 06, 2026 23:59:59, which is today, and it's about 18:00 here. So the plan fits into roughly 6 hours. If you actually have more time, tell me and we'll split it into two iterations over more days.</p>
+<p><strong>Design options.</strong> None of them should look generic, because the brief fails anyone whose site is identical or very similar to another student's:
+- <strong>A — Terminal Log:</strong> a dark site that reads like a command line (<code>$ whoami</code>, <code>$ ls projects/</code>). It clearly says "software engineer" and is quick to build, but the idea is common, and long Kazakh or Russian text is harder to read in a monospace font.
+- <strong>B — Steppe Editorial (my pick):</strong> a magazine-style layout with big serif headings, colours from the Kazakh flag (sky blue and gold), and a thin Kazakh ornament between sections that we draw ourselves. Your education is told as a timeline: school → KBTU → plans. It's distinctive, makes the three languages feel intentional, and a classmate is unlikely to end up with the same look.
+- <strong>C — Bento Dashboard:</strong> a modern grid of cards. It works well on phones, but it's the most likely to look like a template other students also use.</p>
+<p><strong>Using a ready template.</strong> I recommend Astro … We would only use a template for the structure, then restyle all of it. Every reused piece gets its licence written down, because the brief requires that.</p>
+<p><strong>How we'll use Claude files, agents and skills:</strong> <code>AGENTS.md</code> (required by the brief; <code>CLAUDE.md</code> points to it); 4 agents (languages match, accessibility, code vs requirements, tests); 3 skills (add content in three languages, pre-release checklist, build <code>03_AI_Evidence</code>); the built-in <code>/code-review</code> for the "agent reviews your code" task.</p>
+<p><strong>Prompt log.</strong> Each prompt you write is saved with the time to <code>docs/ai-evidence/prompts.jsonl</code> … The brief also wants full responses, and those come from exporting the session at the end.</p>
+<p><strong>What I need from you after you pick a design:</strong> your content (only what you're comfortable publishing), confirm the deadline, and the steps that are yours (GitHub and InfinityFree accounts, a tester, checking translations, sending the email to kibo.kz.contact.01@gmail.com, not to z.aldamuratov@kbtu.kz).</p>
+</blockquote>
+<p><strong>Output used:</strong> WORK_PLAN.md; the three design variants; the prompt-logging hook.
+<strong>Problems found:</strong> none at this stage. The AI noticed on its own that the deadline was the same day.
+<strong>My evaluation:</strong> useful. The deadline warning changed the whole plan. The variants differed in a meaningful way and weren't just colour changes.</p>
+<h2>Exchange 2 — Design (17:57)</h2>
+<p><strong>Exact prompt:</strong></p>
+<blockquote>
+<p>B: Steppe Editorial</p>
+</blockquote>
+<p><strong>What the AI did:</strong> wrote <code>docs/design/2026-12-06-steppe-editorial-design.md</code>, which covers:
+- intent, goals, non-goals and anti-goals
+- 3 approaches compared (Astro static, chosen; plain JS dictionary; PHP)
+- palette, type and ornament
+- sitemap and architecture
+- 2 design decisions with their trade-offs</p>
+<p><strong>Complete response (abridged headings, full text in the appendix):</strong></p>
+<blockquote>
+<p>I wrote the design for Steppe Editorial in the design doc. Your prompts now save to the log on their own …
+<strong>What the design says:</strong> Look — warm off-white background, sky blue for accents, gold only for highlights … PT Serif and a clean sans font, both free with all the Kazakh letters (ә ғ қ ң ө ұ ү һ і). Ornament — our own ram's-horn ornament as thin lines between sections … Pages, each in kk, ru and en: Home, About &amp; Journey, Learning, Projects, Beyond class, Contact with a short privacy statement, a 404 page. Language switch keeps you on the same page … How it's built: Astro makes plain web pages to upload to InfinityFree. All text sits in one file per language, and the build fails if one language is missing a line …
+<strong>What I need to start building:</strong> name, KBTU major and year, previous school; subjects; hobbies, achievements; projects; plans; contact links; photo decision. You can write it all in English …</p>
+</blockquote>
+<p><strong>Output used:</strong> the design doc, which became the "Design" section of the report.
+<strong>My evaluation:</strong> good. The "build fails if a language is missing a line" idea became an automated quality gate (NFR-07).</p>
+<h2>Exchange 3 — Implementation: the first generation (18:05)</h2>
+<p><strong>Exact initial generation prompt</strong> (with the curriculum PDF and my avatar image attached):</p>
+<blockquote>
+<p>@"C:\Users\bAd1sh0k\Downloads\6В06102_Вычислительная_техника_и_программное_обеспечение (6).PDF"
+Baitursyn Adilkhan i studied at Bilim innovation Lyecyem in Taldyqorgan now i am thirf year at kbtu 1 semester i will send file with what i studied and github where all my projects are about hobbies i love reading and making books its book binding i made several books and notebooks also i played voleyball  and football i want to be a ML engineer git hub Baitursyndilkhan Bad1sh@k and ohoto</p>
+</blockquote>
+<p><strong>What the AI did:</strong>
+1. Read the curriculum, which is a scanned PDF. It rendered the pages to images and read the English page.
+2. Found my GitHub account and its two repositories through the GitHub API.
+3. Scaffolded Astro 7 and wrote the en/ru/kk JSON files, the layout, components, CSS and the parity-check script.
+4. Converted the photo to WebP.
+5. Built 20 pages and checked them in the browser at desktop and 375 px widths.</p>
+<p><strong>First usable output:</strong> commit <code>934899b</code> "Add first version of trilingual personal website (Steppe Editorial)". The build log reported "20 page(s) built".</p>
+<p><strong>Complete response (key parts; full text in the appendix):</strong></p>
+<blockquote>
+<p>The first version of your site works. It builds into 20 pages … I checked it on a desktop-width window and a phone-width one: the menu works, nothing scrolls sideways, the Kazakh letters show correctly, and the language buttons keep you on the same page. …
+<strong>Things you should know:</strong> 1. The cat photo: the brief says every photo needs a known source and owner … 2. I left out anything you didn't tell me. My first draft had a few invented lines, like "teaches teamwork", so I removed them … The Journey page says you started at KBTU in 2024. That's my guess from "third year" … 3. Achievements are thin … 4. Email … 5. "Bad1sh@k": I wasn't sure what that is … 6. Translations: please read the Kazakh and Russian pages yourself … 7. Curriculum PDF: I only used the subject names from it …</p>
+</blockquote>
+<p><strong>Problems found:</strong>
+1. The first English draft contained <strong>fabricated statements</strong>: "where I got interested in mathematics and computers", "I grew up in Taldykorgan", "I like to understand how things work from the inside" and "teaches teamwork". The AI removed them itself before showing me the result.
+2. At 1024 px the Kazakh header overflowed (DEF-02).
+3. An empty grid cell was drawn as a beige block (DEF-04).</p>
+<p><strong>Changes made:</strong>
+- Rewrote the content so it uses only facts I gave.
+- Raised the menu breakpoint (DEF-02).
+- Switched the cards to per-card borders (DEF-04).</p>
+<p><strong>Verification:</strong> browser screenshots, <code>scrollWidth</code> = 375 on mobile, and switcher links checked with JavaScript.
+<strong>My evaluation:</strong> fast and mostly correct. The main risk was fabricated personal claims, which is why "truthful content only" is now a rule in AGENTS.md.</p>
+<h2>Exchange 4 — Deployment and debugging (18:38)</h2>
+<p><strong>Exact prompt:</strong></p>
+<blockquote>
+<p>site is not working</p>
+</blockquote>
+<p><strong>What the AI did:</strong> compared DNS answers from my local resolver and from public resolvers, and loaded the site in the built-in browser.</p>
+<p><strong>Complete response:</strong></p>
+<blockquote>
+<p>The site itself is working; I loaded it again just now in the Browser pane. The problem is your internet connection's DNS, the system that turns a web address into a server address. Your subdomain was created about half an hour ago:</p>
+<table>
+<thead>
+<tr>
+<th>Who I asked</th>
+<th>Address it gives for your subdomain</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Your network (router or internet provider)</td>
+<td><code>199.59.243.225</code>: an old, wrong address that isn't InfinityFree</td>
+</tr>
+<tr>
+<td>Google DNS (8.8.8.8)</td>
+<td><code>185.27.134.97</code>: InfinityFree, correct</td>
+</tr>
+<tr>
+<td>Cloudflare DNS (1.1.1.1)</td>
+<td><code>185.27.134.97</code>: InfinityFree, correct</td>
+</tr>
+</tbody>
+</table>
+<p>So your browser goes to the wrong server. InfinityFree warns that this can take up to 72 hours to clear … Clearing your PC's DNS cache won't help, because the old address is coming from your router or internet provider.
+<strong>Fix it now in your browser:</strong> Chrome → Settings → Privacy and security → Security → Use secure DNS → Google … <strong>Or check on your phone:</strong> turn Wi-Fi off and use mobile data …</p>
+</blockquote>
+<p>The follow-up was a screenshot showing the setting locked, because my Chrome is "managed". The AI answered with Windows DNS settings, <code>ipconfig /flushdns</code> and testing on my phone.</p>
+<p><strong>Problems found:</strong> the first fix the AI suggested, the Chrome secure-DNS setting, was blocked on my managed browser, so it gave me alternatives.
+<strong>Verification:</strong> the site opened after I applied the fix ("it works").
+<strong>My evaluation:</strong> correct diagnosis from evidence (DNS answers compared) rather than guessing. This became a documented hosting limitation.</p>
+<h2>Exchange 5 — Testing: will the teacher see it? (18:46)</h2>
+<p><strong>Exact prompt:</strong></p>
+<blockquote>
+<p>it works but if ny teacher tries to see my website</p>
+</blockquote>
+<p><strong>What the AI did:</strong> queried 5 public DNS services.</p>
+<p><strong>Complete response:</strong></p>
+<blockquote>
+<p>Your teacher should be able to open it. I checked the five big public DNS services, and all of them already send your address to InfinityFree's server (<code>185.27.134.97</code>): Google, Cloudflare, Quad9, OpenDNS, Yandex (common in Kazakhstan) — all correct.
+Your PC failed because your home router or internet provider had remembered an old address from before your subdomain existed … It will also clear itself on your network within a few hours.
+<strong>To be safe before you submit:</strong> 1. Test from different networks … this can also count as the "test with another person" … 2. Note it in <code>04_Demo.txt</code> under known limitations … 3. Don't change the subdomain or delete and recreate the hosting account …</p>
+</blockquote>
+<p><strong>Output used:</strong> the known-limitations text in <code>04_Demo.txt</code>, and test case TC-23.
+<strong>My evaluation:</strong> a good test from the user's point of view: it checks access from outside my own network.</p>
+<h2>Exchange 6 — Testing, review and refactoring (18:51)</h2>
+<p><strong>Exact prompt:</strong></p>
+<blockquote>
+<p>go</p>
+</blockquote>
+<p>(This came after the AI listed what was left: requirements, privacy, diagrams, tests, agentic review, evidence and the report.)</p>
+<p><strong>What the AI did:</strong>
+1. Wrote <code>docs/requirements.md</code>: 12 FR, 9 NFR, 8 user stories, 13 acceptance criteria, risks, the backlog, the content inventory and the privacy assessment.
+2. Started 3 review subagents in parallel.
+3. Wrote the Mermaid diagrams.
+4. Wrote <code>scripts/test-dist.mjs</code> (automated checks). Its first run <strong>found DEF-01</strong>: the root page had no <code>&lt;h1&gt;</code>. The AI fixed it and the test passed on rerun.
+5. Triaged 38 reviewer findings and applied the fixes.
+6. Built, committed, tagged <code>v1.1</code> (<code>b242cda</code>) and pushed.</p>
+<p><strong>Response:</strong> the reviewer reports, the decisions and the evidence are in <code>docs/ai-evidence/agentic-review.md</code>, and the full text is in the appendix. Summary of the decisions:</p>
+<table>
+<thead>
+<tr>
+<th>Decision</th>
+<th>Items</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Accepted (≥3)</td>
+<td>RR-01 false "no cookies" statement · RR-02 third-party emails in the public repo · RR-08 programme name · A11Y-01 clipped focus ring · A11Y-02 sticky header covering focused elements · A11Y-04 hidden heading without JS · A11Y-06 label-in-name · A11Y-08/09 · I18N-02…16 (12 translation fixes)</td>
+</tr>
+<tr>
+<td>Corrected (≥1)</td>
+<td>RR-07 CSP: only HSTS and Permissions-Policy added, because a strict CSP would break InfinityFree's anti-bot page · RR-03 claims checked against the GitHub API ("labs 1–10" was false and removed; "bonus lab" was true and kept) · I18N-01 official Kazakh term plus a clarification · RR-10 unused key wired in rather than deleted</td>
+</tr>
+<tr>
+<td>Rejected (≥1)</td>
+<td>RR-04 relabel "completed subjects" (I supplied the list myself) · RR-10 duplicate nav landmark (only one nav is ever visible, because of <code>display:none</code>) · RR-09 · I18N-12 (left for my native-speaker review)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Verification:</strong> <code>npm run build</code> (parity check) and <code>npm test</code> (all automated checks pass), plus a visual check in the browser.
+<strong>My evaluation:</strong> the agents found real problems the first version missed. The most important was that the privacy statement was <strong>false</strong> on the live host because of the hosting cookie. Not every suggestion was right: the strict CSP would have broken the site, and the "duplicate landmark" finding missed that one of the two navs is always hidden. I checked each one before deciding.</p>
+<h2>Exchange 7 — Version control (18:15)</h2>
+<p><strong>Exact prompt:</strong></p>
+<blockquote>
+<p>Commit the working tree changes with a sensible message.</p>
+</blockquote>
+<p><strong>Complete response:</strong></p>
+<blockquote>
+<p>I committed everything to the <code>main</code> branch as <code>934899b</code> "Add first version of trilingual personal website (Steppe Editorial)", and there's nothing left uncommitted. It isn't pushed anywhere yet, because there's no GitHub repo. When you're ready, the next steps are: 1. Create an empty GitHub repo … 2. Send me your achievements … 3. I'll write the requirements doc and the tests while you set up InfinityFree hosting.</p>
+</blockquote>
+<p><strong>My evaluation:</strong> a correct, descriptive commit message with the AI co-author trailer. Later commits stayed small and meaningful (see <code>git log</code>).</p>
+<hr />
+<h2>AI-use record</h2>
+<table>
+<thead>
+<tr>
+<th>Date / time</th>
+<th>Tool</th>
+<th>Prompt summary</th>
+<th>Output used</th>
+<th>Problems found</th>
+<th>Changes made</th>
+<th>Verification source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>12-06 17:45</td>
+<td>Claude Code / Opus 5.5</td>
+<td>Brief → variants, work plan, prompt log</td>
+<td>WORK_PLAN.md, hook</td>
+<td>—</td>
+<td>—</td>
+<td>hook pipe-test with Kazakh text</td>
+</tr>
+<tr>
+<td>12-06 17:57</td>
+<td>same</td>
+<td>Choose design B</td>
+<td>design doc</td>
+<td>—</td>
+<td>—</td>
+<td>my review</td>
+</tr>
+<tr>
+<td>12-06 18:05</td>
+<td>same</td>
+<td>My facts + curriculum + photo → site</td>
+<td>first version (934899b)</td>
+<td>invented claims; header overflow; grid gap</td>
+<td>content rewritten; CSS fixes</td>
+<td>browser screenshots, JS checks</td>
+</tr>
+<tr>
+<td>12-06 18:16–18:35</td>
+<td>same + built-in browser</td>
+<td>Push to GitHub, deploy to InfinityFree</td>
+<td>repo, <code>site-v1.0.zip</code>, launch record</td>
+<td>wrong link replacement (DEF-05); CAPTCHA and sign-in done by me</td>
+<td>links fixed (fad1005)</td>
+<td>GitHub API; live checks of 18 pages</td>
+</tr>
+<tr>
+<td>12-06 18:38–18:46</td>
+<td>same</td>
+<td>Site not opening; can the teacher see it</td>
+<td>DNS diagnosis, limitation text</td>
+<td>local DNS stale; Chrome secure DNS locked</td>
+<td>Windows DNS / phone test</td>
+<td>nslookup against 5 resolvers</td>
+</tr>
+<tr>
+<td>12-06 18:51–19:00</td>
+<td>same + 3 subagents</td>
+<td>Requirements, tests, agentic review</td>
+<td>requirements.md, tests.md, diagrams, test-dist.mjs, review log, v1.1</td>
+<td>DEF-01; 38 review findings</td>
+<td>accepted / corrected / rejected (see table)</td>
+<td><code>npm run build</code>, <code>npm test</code>, browser</td>
+</tr>
+</tbody>
+</table>
+<h2>Overall evaluation</h2>
+<p>The AI did most of the typing. I made the decisions and supplied all the facts:
+- the design choice
+- what personal information to publish
+- account sign-ins and the CAPTCHA
+- the subdomain
+- final judgement on the review findings</p>
+<p>The biggest weakness of AI-generated content was <strong>plausible but invented personal details</strong>. The biggest strength was <strong>verification</strong>: automated parity and dist checks, browser checks on the live host, and DNS diagnosis. Every claim on the site now traces back to something I said, a file I gave, or a public repository.</p></body></html>

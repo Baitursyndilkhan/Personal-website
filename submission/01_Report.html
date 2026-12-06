@@ -1,0 +1,1463 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>submission/01_Report.md</title>
+<style>body{font:11pt/1.45 'Segoe UI',Arial,sans-serif;max-width:48rem;margin:2rem auto;color:#1b1f24}
+table{border-collapse:collapse;width:100%;font-size:9pt;margin:1em 0}td,th{border:1px solid #999;padding:3px 5px;vertical-align:top}
+th{background:#eee}pre{background:#f5f5f5;padding:.5em;white-space:pre-wrap;font-size:8.5pt}code{font-size:9pt}
+h1{page-break-before:always;border-bottom:2px solid #006b7d}h1:first-of-type{page-break-before:avoid}blockquote{border-left:3px solid #ccc;margin:0;padding-left:1em;color:#333}
+pre.mermaid{background:none}</style>
+<script type="module">import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';mermaid.initialize({startOnLoad:true});</script>
+</head><body><h1>Software Engineering — TSIS #01: Vibe-Coded Personal Website</h1>
+<p><strong>Student:</strong> Baitursyn Adilkhan · KBTU, 6B06102 Computer Technology and Software
+<strong>Live site:</strong> https://adilkhan-baitursyn.infinityfree.io/ · <strong>Source:</strong> https://github.com/Baitursyndilkhan/Personal-website
+<strong>Release:</strong> tag v1.1, commit b242cda · <strong>Date:</strong> 2026-12-06
+<strong>AI tool:</strong> Claude Code (desktop app), Claude Opus 5.5 — full AI evidence in 03_AI_Evidence.</p>
+<h2>Contents</h2>
+<ol>
+<li>Requirements, backlog and privacy (T1, T2)</li>
+<li>Design and diagrams (T3)</li>
+<li>Testing and traceability (T6)</li>
+<li>Agentic review (T7)</li>
+<li>Launch (T8)</li>
+<li>Reflection</li>
+</ol>
+<hr />
+<h1>1. Requirements, backlog and privacy</h1>
+<h2>Requirements baseline, Agile plan, content &amp; privacy (TSIS T1, T2)</h2>
+<p>Project: trilingual personal website of Adilkhan Baitursyn · Version 1.0 · 2026-12-06</p>
+<h3>1. Context</h3>
+<h4>1.1 Target audience and user goals</h4>
+<table>
+<thead>
+<tr>
+<th>Audience</th>
+<th>Goal on the site</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Teacher / teaching assistants (primary)</td>
+<td>Verify required content, three languages, quality, and trace engineering evidence</td>
+</tr>
+<tr>
+<td>Internship mentors, recruiters</td>
+<td>Quickly understand who Adilkhan is, what he studied, his projects and how to contact him</td>
+</tr>
+<tr>
+<td>Classmates, friends, family (kk/ru speakers)</td>
+<td>Read about his studies and hobbies in their own language</td>
+</tr>
+</tbody>
+</table>
+<h4>1.2 Scope</h4>
+<p>In scope: static website with Home, Journey (education + future plans), Learning (completed subjects),
+Projects, Beyond class (hobbies, activities), Contact (links + privacy statement), 404 page; Kazakh, Russian and
+English; desktop and mobile; deployment on InfinityFree free subdomain over HTTPS.</p>
+<h4>1.3 Constraints</h4>
+<ul>
+<li>Free hosting only (InfinityFree), no purchased domain or subscriptions.</li>
+<li>Static files only (no Node runtime on the host); PHP available but not needed.</li>
+<li>Deadline: 2026-12-06 23:59:59 (single-day schedule, two iterations).</li>
+<li>Work individually; truthful content; no private identifiers, address, phone, grades or documents.</li>
+</ul>
+<h4>1.4 Exclusions (out of scope)</h4>
+<p>Authentication/private area, contact form storing data, blog/CMS, analytics, cookies, comments, newsletter.</p>
+<h4>1.5 Risks</h4>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Risk</th>
+<th>Likelihood</th>
+<th>Impact</th>
+<th>Mitigation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>R-01</td>
+<td>Design looks like classmates' sites (course failure rule)</td>
+<td>Medium</td>
+<td>High</td>
+<td>Own "Steppe Editorial" design, own SVG ornament, no copied template</td>
+</tr>
+<tr>
+<td>R-02</td>
+<td>Missing or wrong translations</td>
+<td>Medium</td>
+<td>High</td>
+<td>Build-time parity check; i18n-reviewer agent; owner proofreads kk/ru</td>
+</tr>
+<tr>
+<td>R-03</td>
+<td>AI fabricates facts about the owner</td>
+<td>High</td>
+<td>High</td>
+<td>Only owner-stated facts; requirements-reviewer checks truthfulness; invented lines removed (see AI evidence)</td>
+</tr>
+<tr>
+<td>R-04</td>
+<td>Oversharing personal data</td>
+<td>Low</td>
+<td>High</td>
+<td>Content classification (section 5); no phone/address/grades/documents</td>
+</tr>
+<tr>
+<td>R-05</td>
+<td>InfinityFree DNS/SSL delay or anti-bot page breaks access</td>
+<td>Medium</td>
+<td>Medium</td>
+<td>Early deploy; test from several networks; document limitation</td>
+</tr>
+<tr>
+<td>R-06</td>
+<td>Not enough time before deadline</td>
+<td>High</td>
+<td>High</td>
+<td>Time-boxed plan, MVP first, docs in parallel</td>
+</tr>
+<tr>
+<td>R-07</td>
+<td>Copyright of images</td>
+<td>Medium</td>
+<td>Medium</td>
+<td>Asset inventory with sources; avatar marked as unknown source; own SVGs</td>
+</tr>
+</tbody>
+</table>
+<h3>2. Functional requirements</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Requirement</th>
+<th>Priority</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FR-01</td>
+<td>The home page shows the owner's name, a short introduction, a photo/avatar and links to every section.</td>
+<td>Must</td>
+</tr>
+<tr>
+<td>FR-02</td>
+<td>The site provides all content in Kazakh, Russian and English, each at its own URL (<code>/kk/</code>, <code>/ru/</code>, <code>/en/</code>).</td>
+<td>Must</td>
+</tr>
+<tr>
+<td>FR-03</td>
+<td>Every page has a language switcher that opens the <strong>same page</strong> in the selected language.</td>
+<td>Must</td>
+</tr>
+<tr>
+<td>FR-04</td>
+<td>Every page has navigation to all main pages (Home, Journey, Learning, Projects, Beyond class, Contact).</td>
+<td>Must</td>
+</tr>
+<tr>
+<td>FR-05</td>
+<td>The Journey page presents previous school (Bilim-Innovation Lyceum, Taldykorgan), KBTU with major (6B06102 Computer Technology and Software), current year, and future plans.</td>
+<td>Must</td>
+</tr>
+<tr>
+<td>FR-06</td>
+<td>The Learning page lists completed subjects grouped by area, each with an accurate one-line description, and current-semester subjects.</td>
+<td>Must</td>
+</tr>
+<tr>
+<td>FR-07</td>
+<td>The Projects page lists projects with description, technologies and a link to the public repository.</td>
+<td>Must</td>
+</tr>
+<tr>
+<td>FR-08</td>
+<td>The Beyond class page presents hobbies and extracurricular activities (Must); achievements are added when the owner provides verifiable ones (Should — backlog #9, re-scoped after review RR-05).</td>
+<td>Must / Should</td>
+</tr>
+<tr>
+<td>FR-09</td>
+<td>The Contact page offers a professional contact method and a short privacy statement.</td>
+<td>Must</td>
+</tr>
+<tr>
+<td>FR-10</td>
+<td>The root URL <code>/</code> redirects the visitor to their browser language (kk/ru/en), defaulting to Kazakh, and offers manual links.</td>
+<td>Should</td>
+</tr>
+<tr>
+<td>FR-11</td>
+<td>An unknown URL shows a 404 page in all three languages with a link back home.</td>
+<td>Should</td>
+</tr>
+<tr>
+<td>FR-12</td>
+<td>Content appears with a subtle reveal animation while scrolling.</td>
+<td>Could</td>
+</tr>
+</tbody>
+</table>
+<h3>3. Non-functional requirements</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Category</th>
+<th>Requirement</th>
+<th>Measure</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>NFR-01</td>
+<td>Responsiveness</td>
+<td>Layout works from 360 px to 1920 px wide.</td>
+<td>No horizontal scroll at 375 px; menu usable on mobile</td>
+</tr>
+<tr>
+<td>NFR-02</td>
+<td>Usability</td>
+<td>A visitor finds any section within 2 clicks from any page and always knows the current page and language.</td>
+<td>Active nav item and active language marked (<code>aria-current</code>)</td>
+</tr>
+<tr>
+<td>NFR-03</td>
+<td>Accessibility</td>
+<td>WCAG 2.2 AA basics.</td>
+<td><code>lang</code> attribute, one <code>h1</code>, alt text, skip link, keyboard focus visible, text contrast ≥ 4.5:1, reduced-motion respected</td>
+</tr>
+<tr>
+<td>NFR-04</td>
+<td>Privacy</td>
+<td>No personal identifiers beyond the owner's name, school, university and public GitHub; no tracking.</td>
+<td>No cookies/analytics/3rd-party scripts; content classified (section 5)</td>
+</tr>
+<tr>
+<td>NFR-05</td>
+<td>Security</td>
+<td>Served over HTTPS only; no secrets in the repository; no unnecessary dependencies.</td>
+<td>HTTP→HTTPS 301 redirect; security headers; dependency list = Astro + 2 fonts</td>
+</tr>
+<tr>
+<td>NFR-06</td>
+<td>Performance</td>
+<td>Home page transfers &lt; 1 MB and loads quickly on mobile.</td>
+<td>Static HTML, one CSS file, WebP avatar (~25 KB), self-hosted subset fonts</td>
+</tr>
+<tr>
+<td>NFR-07</td>
+<td>Maintainability</td>
+<td>Content separate from presentation; adding an item needs only JSON edits in 3 files.</td>
+<td>All text in <code>src/i18n/*.json</code>; parity check in build</td>
+</tr>
+<tr>
+<td>NFR-08</td>
+<td>Internationalisation</td>
+<td>Correct language declaration and UTF-8; Kazakh letters render.</td>
+<td><code>&lt;html lang&gt;</code> per page, <code>charset=utf-8</code>, fonts with Cyrillic-ext</td>
+</tr>
+<tr>
+<td>NFR-09</td>
+<td>Dependability</td>
+<td>Source backed up and releases reproducible.</td>
+<td>Git repository on GitHub, tag per release, <code>npm run build</code> reproduces <code>dist/</code></td>
+</tr>
+</tbody>
+</table>
+<h3>4. User stories and acceptance criteria</h3>
+<p><strong>US-01 (FR-01, FR-04)</strong> — As a <em>teacher</em>, I want to see who the owner is on the first screen so that I can assess the site quickly.
+- AC-01: <strong>Given</strong> I open the home page, <strong>when</strong> it loads, <strong>then</strong> I see the name, a kicker line (student · KBTU · Almaty), an introduction and the avatar.
+- AC-02: <strong>Given</strong> I am on the home page, <strong>when</strong> I look for sections, <strong>then</strong> I find links to Journey, Learning, Projects, Beyond class and Contact.</p>
+<p><strong>US-02 (FR-02, FR-03)</strong> — As a <em>Kazakh- or Russian-speaking visitor</em>, I want to read the site in my language so that I understand everything.
+- AC-03: <strong>Given</strong> I am on any page, <strong>when</strong> I choose ҚАЗ / РУС / ENG, <strong>then</strong> the same page opens in that language.
+- AC-04: <strong>Given</strong> a page in any language, <strong>when</strong> I read navigation, headings, buttons and the page title, <strong>then</strong> none of them is in another language (except proper names).</p>
+<p><strong>US-03 (FR-05, FR-06)</strong> — As a <em>mentor</em>, I want to see the owner's education and completed subjects so that I can judge his background.
+- AC-05: <strong>Given</strong> I open Journey, <strong>when</strong> I read the timeline, <strong>then</strong> I see the previous school, KBTU with the programme name, the current year and future plans.
+- AC-06: <strong>Given</strong> I open Learning, <strong>when</strong> I read the list, <strong>then</strong> each completed subject has a one-line description and the current-semester subjects are shown separately.</p>
+<p><strong>US-04 (FR-07)</strong> — As a <em>recruiter</em>, I want to open the owner's projects so that I can look at real code.
+- AC-07: <strong>Given</strong> I open Projects, <strong>when</strong> I click "Open on GitHub", <strong>then</strong> the corresponding public repository opens.</p>
+<p><strong>US-05 (FR-08)</strong> — As a <em>visitor</em>, I want to learn about the owner's hobbies so that I know him beyond grades.
+- AC-08: <strong>Given</strong> I open Beyond class, <strong>when</strong> I read it, <strong>then</strong> I see bookbinding, reading, volleyball and football described truthfully.</p>
+<p><strong>US-06 (FR-09, NFR-04)</strong> — As a <em>visitor concerned about privacy</em>, I want to know what the site does with my data and how to contact the owner safely.
+- AC-09: <strong>Given</strong> I open Contact, <strong>when</strong> I read it, <strong>then</strong> I see a GitHub link and a privacy statement saying no cookies, analytics or data collection.</p>
+<p><strong>US-07 (NFR-01, NFR-03)</strong> — As a <em>mobile or keyboard user</em>, I want the site to be usable on a phone and without a mouse.
+- AC-10: <strong>Given</strong> a 375 px screen, <strong>when</strong> I open any page, <strong>then</strong> there is no horizontal scrolling and the menu opens from the "Menu" button.
+- AC-11: <strong>Given</strong> I use only the keyboard, <strong>when</strong> I press Tab from the top, <strong>then</strong> a "Skip to content" link appears first and focus is always visible.</p>
+<p><strong>US-08 (FR-10, FR-11, NFR-05)</strong> — As a <em>visitor typing the address</em>, I want to land on a working page over a secure connection.
+- AC-12: <strong>Given</strong> I open <code>http://…/</code>, <strong>when</strong> the page loads, <strong>then</strong> I am redirected to HTTPS and to my browser language.
+- AC-13: <strong>Given</strong> I open a wrong URL, <strong>when</strong> the server responds, <strong>then</strong> I see the trilingual 404 page with links home.</p>
+<h3>5. Agile plan</h3>
+<h4>5.1 Prioritised backlog</h4>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Item</th>
+<th>Stories</th>
+<th>Priority</th>
+<th>Iteration</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Requirements, design doc, project setup (AGENTS.md, CLAUDE.md, agents, skills, prompt log)</td>
+<td>—</td>
+<td>Must</td>
+<td>1</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Page structure, layout, Steppe Editorial styles</td>
+<td>US-01, US-07</td>
+<td>Must</td>
+<td>1</td>
+</tr>
+<tr>
+<td>3</td>
+<td>English content from owner facts</td>
+<td>US-01, US-03–06</td>
+<td>Must</td>
+<td>1</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Kazakh and Russian content + parity check</td>
+<td>US-02</td>
+<td>Must</td>
+<td>1</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Language switcher keeping the page, root language redirect, 404</td>
+<td>US-02, US-08</td>
+<td>Must</td>
+<td>1</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Deploy to InfinityFree with HTTPS</td>
+<td>US-08</td>
+<td>Must</td>
+<td>2</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Tests + traceability, agentic review, fixes</td>
+<td>all</td>
+<td>Must</td>
+<td>2</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Owner proofreading of kk/ru, user test with another person</td>
+<td>US-02</td>
+<td>Must</td>
+<td>2</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Achievements and public email (when owner provides)</td>
+<td>US-05, US-06</td>
+<td>Should</td>
+<td>backlog</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Replace avatar with own photo/bookbinding photo</td>
+<td>US-01</td>
+<td>Could</td>
+<td>backlog</td>
+</tr>
+</tbody>
+</table>
+<h4>5.2 Iterations and checkpoint changes</h4>
+<table>
+<thead>
+<tr>
+<th>Iteration / checkpoint</th>
+<th>Planned</th>
+<th>What changed after review</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Iteration 1 — CP1 Requirements (17:45–18:00)</td>
+<td>Brief analysed, 3 design variants, work plan</td>
+<td>Owner chose variant B "Steppe Editorial"; deadline found to be same day → plan compressed to one evening</td>
+</tr>
+<tr>
+<td>CP2 Design (18:00)</td>
+<td>Design doc, Astro static approach</td>
+<td>Approved by owner by sending content</td>
+</tr>
+<tr>
+<td>CP3 Prototype (18:05–18:20)</td>
+<td>First build, 20 pages</td>
+<td>Self-review removed AI-invented claims ("teaches teamwork", "grew up in Taldykorgan", "interested in mathematics"); header overflow fixed (menu breakpoint 52→70 rem); empty grid cell fixed</td>
+</tr>
+<tr>
+<td>Iteration 2 — Deploy (18:20–18:45)</td>
+<td>GitHub + InfinityFree</td>
+<td>Wrong GitHub link replacement fixed; DNS propagation issue documented</td>
+</tr>
+<tr>
+<td>CP4 Quality review</td>
+<td>Tests, agent review</td>
+<td>See tests.md and AI evidence: accepted / corrected / rejected suggestions</td>
+</tr>
+<tr>
+<td>CP5 Launch</td>
+<td>v1.0 tag, report</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<h3>6. Content inventory (T2)</h3>
+<p>All items exist in kk, ru and en (<code>src/i18n/{kk,ru,en}.json</code>, identical structure enforced by <code>npm run build</code>).</p>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Pages</th>
+<th>Source / owner</th>
+<th>Classification</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Full name (Adilkhan Baitursyn)</td>
+<td>all</td>
+<td>Owner</td>
+<td>Public</td>
+</tr>
+<tr>
+<td>Previous school: Bilim-Innovation Lyceum, Taldykorgan</td>
+<td>Journey, Home</td>
+<td>Owner</td>
+<td>Public</td>
+</tr>
+<tr>
+<td>University, programme 6B06102, 3rd year</td>
+<td>Journey, Home</td>
+<td>Owner; KBTU working curriculum 2024-2025</td>
+<td>Public</td>
+</tr>
+<tr>
+<td>Completed and current subjects</td>
+<td>Learning</td>
+<td>KBTU working curriculum (subject names only)</td>
+<td>Public</td>
+</tr>
+<tr>
+<td>Curriculum PDF (stamps, signatures)</td>
+<td>—</td>
+<td>KBTU</td>
+<td><strong>Omitted</strong> (document)</td>
+</tr>
+<tr>
+<td>Grades / GPA</td>
+<td>—</td>
+<td>—</td>
+<td><strong>Omitted</strong> (private)</td>
+</tr>
+<tr>
+<td>Projects Web-Dev, Database-labs</td>
+<td>Projects</td>
+<td>Owner's public GitHub</td>
+<td>Public</td>
+</tr>
+<tr>
+<td>Hobbies: bookbinding, reading, volleyball, football</td>
+<td>Beyond class</td>
+<td>Owner</td>
+<td>Public</td>
+</tr>
+<tr>
+<td>Career goal: ML engineer</td>
+<td>Journey, Home</td>
+<td>Owner</td>
+<td>Public</td>
+</tr>
+<tr>
+<td>GitHub profile link</td>
+<td>Contact</td>
+<td>Owner</td>
+<td>Public</td>
+</tr>
+<tr>
+<td>Email</td>
+<td>—</td>
+<td>Owner's personal email</td>
+<td><strong>Private</strong> (not published; no public address provided)</td>
+</tr>
+<tr>
+<td>Phone, home address, ID numbers, date of birth</td>
+<td>—</td>
+<td>—</td>
+<td><strong>Omitted</strong></td>
+</tr>
+<tr>
+<td>Avatar (cat in a cap with a flower)</td>
+<td>Home</td>
+<td>Supplied by owner; internet image, <strong>original author unknown</strong></td>
+<td>Public, flagged copyright risk</td>
+</tr>
+<tr>
+<td>Qoshqar-müiz ornament SVG, favicon</td>
+<td>all</td>
+<td>Own work</td>
+<td>Public</td>
+</tr>
+<tr>
+<td>PT Serif, PT Sans fonts</td>
+<td>all</td>
+<td>ParaType, OFL 1.1 via Fontsource</td>
+<td>Public, licensed</td>
+</tr>
+<tr>
+<td>Photos of other people</td>
+<td>—</td>
+<td>—</td>
+<td>None used (no permission needed)</td>
+</tr>
+</tbody>
+</table>
+<h3>7. Privacy and ethical risk assessment (T2)</h3>
+<ul>
+<li><strong>Oversharing:</strong> only education, hobbies, goal and a GitHub link are published. Phone, address, grades,
+  documents and personal email are excluded. The curriculum PDF was used only to read subject names.</li>
+<li><strong>Copyright:</strong> fonts are OFL-licensed and recorded in LICENSES.md; the ornament and favicon are own work. The
+  avatar's author is unknown — a residual risk; it is labelled as an illustrative image and should be replaced by
+  the owner's own photo or a photo of his bound books (backlog #10).</li>
+<li><strong>False claims:</strong> the AI assistant initially added unverified statements; they were removed and the rule
+  "truthful content only" is written into AGENTS.md. Subject descriptions are general course descriptions and were
+  kept factual. No achievements are claimed until the owner provides them.</li>
+<li><strong>Bias in generated text:</strong> AI-generated wording tended to be promotional ("I like to understand how things work
+  from the inside"). The owner's own facts were preferred; kk/ru translations are AI-drafted and must be reviewed
+  by the owner to avoid unnatural or misleading phrasing.</li>
+<li><strong>Account security:</strong> GitHub and InfinityFree accounts were signed into by the owner; the assistant never
+  handled passwords. FTP credentials were not used; upload went through the File Manager. No secrets are in the
+  repository (<code>.env*</code> ignored).</li>
+<li><strong>Cookies:</strong> the site sets none; the free host sets one technical anti-bot cookie — stated in the privacy statement (review RR-01).</li>
+<li><strong>Contact method:</strong> GitHub profile only — reachable without exposing an email address or phone number.</li>
+</ul>
+<hr />
+<h1>2. Design</h1>
+<h2>Design — "Steppe Editorial" personal website (TSIS #01)</h2>
+<p>Status: draft, awaiting approval · 2026-12-06</p>
+<h3>Intent</h3>
+<p>A personal site for a KBTU Software Engineering student, built for TSIS #01. It must satisfy the brief's
+required content and engineering evidence, in Kazakh, Russian and English, and look clearly personal
+and non-generic (identical/similar sites fail the course).</p>
+<p><strong>Audience:</strong> teachers/TAs grading TSIS #01 first; later recruiters, internship mentors, classmates.
+<strong>Success:</strong> every Definition-of-Done item passes on the live HTTPS URL; the site feels unmistakably "mine".</p>
+<h3>Goals / non-goals / anti-goals</h3>
+<ul>
+<li>Goals: all required content (home, education, subjects, hobbies/achievements/extracurricular, projects,
+  future plans, contact + privacy statement); kk/ru/en parity; desktop + mobile; accessible; fast.</li>
+<li>Non-goals: authentication, CMS, backend, blog, analytics, contact form with server storage.</li>
+<li>Anti-goals: looks like a stock template; fabricated or inflated claims; private data (phone, address,
+  grades, documents, ID numbers); untranslated strings; broken assets on InfinityFree.</li>
+</ul>
+<h3>Approaches considered</h3>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Approach</th>
+<th>Trade-off</th>
+<th>Verdict</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><strong>Astro static site</strong>, i18n routing, content in JSON per language</td>
+<td>Needs Node build; output is plain HTML/CSS → perfect for InfinityFree</td>
+<td><strong>Chosen</strong></td>
+</tr>
+<tr>
+<td>2</td>
+<td>Plain HTML + JS dictionary swap (single page set)</td>
+<td>No build, but <code>lang</code>/<code>&lt;title&gt;</code> change only via JS, weaker a11y/SEO, content mixed in JS</td>
+<td>Rejected</td>
+</tr>
+<tr>
+<td>3</td>
+<td>PHP includes on InfinityFree</td>
+<td>Server-side i18n, but harder to test locally, adds attack surface</td>
+<td>Rejected</td>
+</tr>
+</tbody>
+</table>
+<h3>Visual system</h3>
+<ul>
+<li><strong>Palette:</strong> paper <code>#F7F3EC</code> background, ink <code>#1B1F24</code> text, sky <code>#00AFCA</code> (links/accents, darkened to
+  <code>#007C91</code> where text contrast needs ≥4.5:1), sun gold <code>#FEC50C</code> (highlights only, never text on paper).</li>
+<li><strong>Type:</strong> display serif <em>PT Serif</em> (headings, large numerals), body sans <em>Inter</em> or <em>PT Sans</em> — all OFL,
+  self-hosted, with full Kazakh Cyrillic coverage (ә ғ қ ң ө ұ ү һ і).</li>
+<li><strong>Ornament:</strong> own SVG qoshqar-müiz (ram's-horn) motif as thin section dividers and a hero corner mark.
+  Drawn by us → no licensing issue. Used sparingly (≤1 per section).</li>
+<li><strong>Layout:</strong> editorial — wide left-aligned headlines, narrow reading column (~68ch), large section
+  numbers ("01 / Education"), generous whitespace. Mobile: single column, sticky compact header.</li>
+<li><strong>Motion:</strong> fade/slide-in on scroll, ornament draws itself on hero load; all disabled under
+  <code>prefers-reduced-motion</code>.</li>
+</ul>
+<h3>Structure</h3>
+<p>Sitemap (each exists under <code>/kk/</code>, <code>/ru/</code>, <code>/en/</code>; <code>/</code> redirects by browser language, default <code>kk</code>):
+- <strong>Home</strong> — name, one-line identity, short intro, language selector, links into sections.
+- <strong>About &amp; Journey</strong> — timeline: previous high school → KBTU (major) → now → future plans.
+- <strong>Learning</strong> — completed subjects grouped by area, each with an accurate one-line description.
+- <strong>Projects</strong> — cards with what/why/stack, links only where safe.
+- <strong>Beyond class</strong> — hobbies, achievements, extracurricular activities.
+- <strong>Contact</strong> — professional links, obfuscated email, short privacy statement.
+- <strong>404</strong> page in all three languages.</p>
+<p>Header on every page: nav + language switcher that keeps the visitor on the <em>same</em> page in the other
+language. Footer: privacy statement link, source repo link, licenses.</p>
+<h3>Architecture</h3>
+<ul>
+<li><code>src/content/{kk,ru,en}.json</code> — all text; one schema, so missing keys fail the build (parity check).</li>
+<li><code>src/components/</code> — Header, LangSwitcher, Section, Timeline, ProjectCard, Ornament, Footer.</li>
+<li><code>src/pages/[lang]/…</code> — static routes generated for the 3 languages; each sets <code>&lt;html lang&gt;</code>,
+  translated <code>&lt;title&gt;</code> and meta description, <code>hreflang</code> alternates.</li>
+<li><code>public/</code> — fonts, images (with recorded source/owner), favicon, <code>.htaccess</code> (HTTPS redirect, 404).</li>
+<li>No storage beyond static files; no cookies; no third-party scripts.</li>
+</ul>
+<h3>Design decisions (for the report)</h3>
+<ol>
+<li>Static Astro build vs runtime JS translation — chose build-time pages for correct <code>lang</code>, metadata,
+   no-JS support; cost: a build step and Node dependency.</li>
+<li>Own CSS with custom properties vs Tailwind — chose own CSS for a distinctive look and fewer
+   dependencies; cost: more hand-written CSS.</li>
+</ol>
+<h3>Left to the builder</h3>
+<p>Exact spacing scale, component internals, animation timings, test tooling choice (e.g. linkinator,
+pa11y/Lighthouse).</p>
+<h3>Open: needed from the owner</h3>
+<p>Real content (see WORK_PLAN.md §4), and a photo decision (none / one public photo).</p>
+<hr />
+<h2>Sitemap and wireframes</h2>
+<h3>Sitemap and low-fidelity wireframes (T3)</h3>
+<h4>Sitemap</h4>
+<pre><code>/                       → redirects to /kk/, /ru/ or /en/ (browser language, default kk)
+/{kk|ru|en}/            Home
+├── about/              Journey (school → KBTU → now → future plans)
+├── learning/           Learning (this semester + completed subjects by area)
+├── projects/           Projects (cards → GitHub)
+├── beyond/             Beyond class (bookbinding, reading, volleyball, football)
+└── contact/            Contact (GitHub) + #privacy statement
+/404.html               Not found (kk + ru + en on one page)
+</code></pre>
+<p>Every page: header (name → Home, 6 nav links, ҚАЗ/РУС/ENG switcher) and footer (privacy, source code).</p>
+<h4>Desktop (≥ 70 rem / 1120 px)</h4>
+<pre><code>+--------------------------------------------------------------------------+
+| Adilkhan Baitursyn   Home Journey Learning Projects Beyond Contact [ҚАЗ|РУС|ENG] |
++--------------------------------------------------------------------------+
+|  SOFTWARE ENGINEERING STUDENT · KBTU · ALMATY            (ornament)       |
+|  ADILKHAN                                                 .-----.         |
+|  BAITURSYN                                               | photo |        |
+|  Intro paragraph (serif, large)                          '-----'#        |
+|  Outside-class line                                                      |
+|  ───────────────────────────── ❦ ─────────────────────────────            |
+|  [01 Journey ] [02 Learning ] [03 Projects ] [04 Beyond ]                |
+|  [05 Contact ]                                                           |
++--------------------------------------------------------------------------+
+| © 2026 …   Privacy statement   Source code                               |
++--------------------------------------------------------------------------+
+
+Inner page (e.g. Journey):
+|  01                                                                       |
+|  Journey  (h1)                                                            |
+|  Lead paragraph                                                           |
+|  ───────────── ❦ ─────────────                                            |
+|  ◆ School years   | Bilim-Innovation Lyceum / TALDYKORGAN / text          |
+|  ◆ 2024 – present | KBTU / ALMATY / text                                  |
+|  ◆ Now            | Third year … / KBTU / text                            |
+|  [ dark block: Future plans ]                                             |
+</code></pre>
+<h4>Mobile (375 px)</h4>
+<pre><code>+---------------------------+
+| Adilkhan     [ҚАЗ|РУС|ENG] [Menu] |
+| Baitursyn                 |
++---------------------------+
+| .---.                     |
+| |pic|#                    |
+| '---'                     |
+| STUDENT · KBTU · ALMATY   |
+| ADILKHAN                  |
+| BAITURSYN                 |
+| Intro …                   |
+| ──────── ❦ ────────       |
+| [01 Journey        ]      |
+| [02 Learning       ]      |
+| [03 Projects       ]      |
+| [04 Beyond class   ]      |
+| [05 Contact        ]      |
+| footer                    |
++---------------------------+
+Menu opens a dropdown list of the 6 pages (&lt;details&gt;, works without JS).
+</code></pre>
+<hr />
+<h2>Diagram: language switch (sequence)</h2>
+<pre class="mermaid">%% Sequence diagram: visitor opens the site and switches language (FR-02, FR-03, FR-10, NFR-05)
+sequenceDiagram
+    actor V as Visitor
+    participant B as Browser
+    participant A as InfinityFree (Apache + .htaccess)
+    participant R as Root page /index.html
+    participant P as Static page /&lt;lang&gt;/&lt;page&gt;/index.html
+
+    V-&gt;&gt;B: Open http://adilkhan-baitursyn.infinityfree.io/
+    B-&gt;&gt;A: GET / (HTTP)
+    A--&gt;&gt;B: 301 → https://…/ (RewriteRule, HTTPS only)
+    B-&gt;&gt;A: GET / (HTTPS)
+    A--&gt;&gt;B: anti-bot cookie check (first visit only)
+    B-&gt;&gt;A: GET / with __test cookie
+    A--&gt;&gt;B: 200 /index.html
+    B-&gt;&gt;R: run inline script
+    R-&gt;&gt;R: read navigator.languages → first of kk / ru / en, else kk
+    R--&gt;&gt;B: location.replace(&quot;/en/&quot;)
+    B-&gt;&gt;A: GET /en/
+    A--&gt;&gt;B: 200 /en/index.html (lang=&quot;en&quot;, English title)
+    V-&gt;&gt;B: Click &quot;Learning&quot;
+    B-&gt;&gt;A: GET /en/learning/
+    A--&gt;&gt;B: 200 page with switcher links /kk/learning/, /ru/learning/, /en/learning/
+    V-&gt;&gt;B: Click &quot;ҚАЗ&quot;
+    B-&gt;&gt;A: GET /kk/learning/
+    A--&gt;&gt;B: 200 /kk/learning/index.html (lang=&quot;kk&quot;, Kazakh title)
+    V-&gt;&gt;B: Open a wrong URL /xyz/
+    B-&gt;&gt;A: GET /xyz/
+    A--&gt;&gt;B: 404 + /404.html (kk, ru, en text)
+</pre>
+<hr />
+<h2>Diagram: components</h2>
+<pre class="mermaid">%% Component diagram: build-time architecture (Astro static site generation)
+flowchart LR
+    subgraph Content[&quot;Content (src/i18n)&quot;]
+        KK[kk.json]
+        RU[ru.json]
+        EN[en.json]
+        IDX[&quot;index.ts&lt;br/&gt;languages, t(lang), pageUrl()&quot;]
+    end
+    CHK[&quot;scripts/check-i18n.mjs&lt;br/&gt;parity check (prebuild)&quot;]
+    subgraph Presentation[&quot;Presentation (src)&quot;]
+        BASE[&quot;layouts/Base.astro&lt;br/&gt;html lang, title, meta, hreflang,&lt;br/&gt;skip link, reveal script&quot;]
+        HDR[components/Header.astro]
+        LS[components/LangSwitcher.astro]
+        FTR[components/Footer.astro]
+        PT[components/PageTitle.astro]
+        ORN[&quot;components/Ornament.astro&lt;br/&gt;(own SVG)&quot;]
+        CSS[&quot;styles/global.css&lt;br/&gt;design tokens&quot;]
+        PAGES[&quot;pages/[lang]/index, about, learning,&lt;br/&gt;projects, beyond, contact (.astro)&quot;]
+        ROOT[&quot;pages/index.astro&lt;br/&gt;language redirect&quot;]
+        NF[pages/404.astro]
+    end
+    PUB[&quot;public/&lt;br/&gt;.htaccess, favicon.svg, img/avatar.webp&quot;]
+    FONTS[&quot;@fontsource PT Serif / PT Sans&lt;br/&gt;(OFL)&quot;]
+    BUILD((&quot;astro build&quot;))
+    DIST[&quot;dist/ — 20 static HTML pages,&lt;br/&gt;CSS, fonts, assets&quot;]
+    HOST[&quot;InfinityFree htdocs&lt;br/&gt;HTTPS subdomain&quot;]
+
+    KK &amp; RU &amp; EN --&gt; IDX
+    KK &amp; RU &amp; EN --&gt; CHK
+    CHK --&gt; BUILD
+    IDX --&gt; PAGES &amp; ROOT &amp; NF &amp; HDR &amp; LS &amp; FTR
+    PAGES --&gt; BASE
+    BASE --&gt; HDR --&gt; LS
+    BASE --&gt; FTR
+    PAGES --&gt; PT --&gt; ORN
+    BASE --&gt; CSS
+    BASE --&gt; FONTS
+    PAGES &amp; ROOT &amp; NF &amp; PUB --&gt; BUILD --&gt; DIST --&gt;|&quot;zip upload&lt;br/&gt;File Manager&quot;| HOST
+</pre>
+<hr />
+<h1>3. Testing</h1>
+<h2>Test plan, results and traceability (TSIS T6)</h2>
+<p>Environment: Windows 11, Node 24.13, Astro 7.4; Claude Code desktop built-in browser (Chromium) at desktop width
+and 375×812 mobile emulation (Android Chrome UA); live host InfinityFree. Date: 2026-12-06.
+Automated checks: <code>npm run build &amp;&amp; npm test</code> (<code>scripts/test-dist.mjs</code>) + <code>npm run check:i18n</code>.</p>
+<h3>Test cases and results</h3>
+<table>
+<thead>
+<tr>
+<th>TC</th>
+<th>Type</th>
+<th>Area</th>
+<th>Steps</th>
+<th>Expected</th>
+<th>Result</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TC-01</td>
+<td>Auto</td>
+<td>Language parity</td>
+<td><code>npm run check:i18n</code></td>
+<td>kk, ru, en identical structure, no empty strings</td>
+<td>PASS</td>
+<td>"i18n parity check passed"</td>
+</tr>
+<tr>
+<td>TC-02</td>
+<td>Auto</td>
+<td>Navigation / i18n</td>
+<td>Check <code>dist/{kk,ru,en}/{…}/index.html</code> exist</td>
+<td>18 pages</td>
+<td>PASS</td>
+<td>test-dist output</td>
+</tr>
+<tr>
+<td>TC-03</td>
+<td>Auto</td>
+<td>Language switching</td>
+<td>Parse switcher on each page</td>
+<td>ҚАЗ/РУС/ENG link to the same page</td>
+<td>PASS</td>
+<td>test-dist output</td>
+</tr>
+<tr>
+<td>TC-04</td>
+<td>Auto</td>
+<td>i18n metadata</td>
+<td>Check <code>&lt;html lang&gt;</code> on each page</td>
+<td>equals URL language</td>
+<td>PASS</td>
+<td>test-dist output</td>
+</tr>
+<tr>
+<td>TC-05</td>
+<td>Auto</td>
+<td>i18n metadata</td>
+<td>Compare <code>&lt;title&gt;</code> across languages</td>
+<td>3 different titles per page</td>
+<td>PASS</td>
+<td>test-dist output</td>
+</tr>
+<tr>
+<td>TC-06</td>
+<td>Auto</td>
+<td>Links</td>
+<td>Resolve every internal <code>href</code>/<code>src</code> in 20 HTML files</td>
+<td>no broken links/assets</td>
+<td>PASS</td>
+<td>test-dist output</td>
+</tr>
+<tr>
+<td>TC-07</td>
+<td>Auto</td>
+<td>Accessibility</td>
+<td>Count <code>&lt;h1&gt;</code>, find <code>&lt;img&gt;</code> without alt</td>
+<td>1 h1 per page, all alt present</td>
+<td><strong>FAIL → PASS</strong></td>
+<td>DEF-01 fixed</td>
+</tr>
+<tr>
+<td>TC-08</td>
+<td>Auto</td>
+<td>Accessibility</td>
+<td>Skip link <code>#main</code> + target on each page</td>
+<td>present</td>
+<td>PASS</td>
+<td>test-dist output</td>
+</tr>
+<tr>
+<td>TC-09</td>
+<td>Auto</td>
+<td>Security / quality</td>
+<td>Scan for placeholders, 3rd-party scripts, external links without <code>noopener</code></td>
+<td>none</td>
+<td>PASS</td>
+<td>test-dist output</td>
+</tr>
+<tr>
+<td>TC-10</td>
+<td>Auto</td>
+<td>Security</td>
+<td>Check <code>.htaccess</code></td>
+<td>HTTPS redirect + ErrorDocument 404</td>
+<td>PASS</td>
+<td>test-dist output</td>
+</tr>
+<tr>
+<td>TC-11</td>
+<td>Auto</td>
+<td>Performance</td>
+<td>Size of home HTML + CSS + avatar</td>
+<td>&lt; 1 MB</td>
+<td>PASS</td>
+<td>45 KB</td>
+</tr>
+<tr>
+<td>TC-12</td>
+<td>Manual (browser)</td>
+<td>Responsive</td>
+<td>Open /kk/, /ru/about/, /kk/learning/ at 375 px; measure <code>scrollWidth</code></td>
+<td>no horizontal scroll, menu opens</td>
+<td>PASS</td>
+<td>scrollWidth 375 = innerWidth; menu <code>open=true</code></td>
+</tr>
+<tr>
+<td>TC-13</td>
+<td>Manual (browser)</td>
+<td>Responsive</td>
+<td>Open home at 1024 px (Kazakh, longest labels)</td>
+<td>header fits, switcher visible</td>
+<td><strong>FAIL → PASS</strong></td>
+<td>DEF-02 fixed</td>
+</tr>
+<tr>
+<td>TC-14</td>
+<td>Manual (browser)</td>
+<td>Keyboard</td>
+<td>Tab from top of page</td>
+<td>"Skip to content" first; focus outline visible</td>
+<td>PASS</td>
+<td>skip link visible on focus, <code>:focus-visible</code> outline</td>
+</tr>
+<tr>
+<td>TC-15</td>
+<td>Deployed</td>
+<td>HTTPS</td>
+<td>Open <code>http://…/kk/beyond/</code></td>
+<td>redirected to <code>https://…/kk/beyond/</code></td>
+<td>PASS</td>
+<td>launch.md</td>
+</tr>
+<tr>
+<td>TC-16</td>
+<td>Deployed</td>
+<td>Pages</td>
+<td>Fetch all 18 pages on live host</td>
+<td>200, correct lang + title</td>
+<td>PASS</td>
+<td>launch.md</td>
+</tr>
+<tr>
+<td>TC-17</td>
+<td>Deployed</td>
+<td>Error handling</td>
+<td>Open <code>/does-not-exist/</code></td>
+<td>404 status + trilingual page</td>
+<td>PASS</td>
+<td>status 404</td>
+</tr>
+<tr>
+<td>TC-18</td>
+<td>Deployed</td>
+<td>Assets / charset</td>
+<td>Avatar, favicon, CSS, fonts; document charset</td>
+<td>200 with correct types; UTF-8; Kazakh letters render</td>
+<td>PASS</td>
+<td>launch.md</td>
+</tr>
+<tr>
+<td>TC-19</td>
+<td>Deployed</td>
+<td>Root redirect</td>
+<td>Open <code>/</code> in English-language browser</td>
+<td>goes to <code>/en/</code></td>
+<td>PASS</td>
+<td>launch.md</td>
+</tr>
+<tr>
+<td>TC-20</td>
+<td>Deployed</td>
+<td>Mobile</td>
+<td>Live /kk/ at 375 px, fresh load</td>
+<td>layout ok, avatar loads</td>
+<td>PASS (after DEF-03 analysis)</td>
+<td>naturalWidth 640</td>
+</tr>
+<tr>
+<td>TC-21</td>
+<td>Browser compat.</td>
+<td>Chromium (Chrome/Edge engine) desktop + Android UA</td>
+<td>Open live site</td>
+<td>renders correctly</td>
+<td>PASS</td>
+<td>screenshots</td>
+</tr>
+<tr>
+<td>TC-22</td>
+<td>Browser compat.</td>
+<td>Firefox / Safari (iPhone)</td>
+<td>Owner opens live site</td>
+<td>renders correctly</td>
+<td>TO DO (owner)</td>
+<td>—</td>
+</tr>
+<tr>
+<td>TC-23</td>
+<td>User test</td>
+<td>Another person</td>
+<td>A friend uses the site on their phone: find KBTU programme, switch to Russian, open a project</td>
+<td>completes tasks; notes problems</td>
+<td>TO DO (owner)</td>
+<td>record notes below</td>
+</tr>
+<tr>
+<td>TC-24</td>
+<td>Content</td>
+<td>Translations</td>
+<td>Owner reads all kk and ru pages</td>
+<td>no wrong/unnatural text</td>
+<td>TO DO (owner)</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<h3>Defects</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Found by</th>
+<th>Description</th>
+<th>Fix</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DEF-01</td>
+<td>TC-07 (automated)</td>
+<td>Root language-choice page <code>/index.html</code> had no <code>&lt;h1&gt;</code></td>
+<td>Added trilingual name heading in <code>src/pages/index.astro</code></td>
+<td>Fixed, retested PASS</td>
+</tr>
+<tr>
+<td>DEF-02</td>
+<td>TC-13 (visual check)</td>
+<td>At 1024 px the Kazakh header did not fit; language switcher was pushed off-screen</td>
+<td>Compact menu breakpoint raised 52 rem → 70 rem in <code>global.css</code></td>
+<td>Fixed, retested PASS</td>
+</tr>
+<tr>
+<td>DEF-03</td>
+<td>TC-20 (deployed)</td>
+<td>Avatar showed alt text after switching to mobile emulation</td>
+<td>Cause: InfinityFree anti-bot cookie + cached HTML when user agent changed; fresh load works. Not a code defect — documented as hosting limitation</td>
+<td>Closed (no code change)</td>
+</tr>
+<tr>
+<td>DEF-04</td>
+<td>Visual check</td>
+<td>Empty cell in home card grid rendered as a large beige block</td>
+<td>Grid gap trick replaced by per-card borders</td>
+<td>Fixed</td>
+</tr>
+<tr>
+<td>DEF-05</td>
+<td>Self-review</td>
+<td>Search-and-replace pointed the contact GitHub link at the repository instead of the profile, and missed en.json</td>
+<td>Set links explicitly in all three JSON files</td>
+<td>Fixed (commit fad1005)</td>
+</tr>
+</tbody>
+</table>
+<h3>Requirements traceability</h3>
+<table>
+<thead>
+<tr>
+<th>Requirement</th>
+<th>Acceptance criterion</th>
+<th>Test case(s)</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FR-01, FR-04</td>
+<td>AC-01, AC-02</td>
+<td>TC-02, TC-06, TC-16, TC-21</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>FR-02</td>
+<td>AC-04</td>
+<td>TC-01, TC-02, TC-04, TC-05, TC-24</td>
+<td>PASS (TC-24 owner)</td>
+</tr>
+<tr>
+<td>FR-03</td>
+<td>AC-03</td>
+<td>TC-03</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>FR-05</td>
+<td>AC-05</td>
+<td>TC-16, TC-24</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>FR-06</td>
+<td>AC-06</td>
+<td>TC-16, TC-24</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>FR-07</td>
+<td>AC-07</td>
+<td>TC-06, TC-09</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>FR-08</td>
+<td>AC-08</td>
+<td>TC-16</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>FR-09, NFR-04</td>
+<td>AC-09</td>
+<td>TC-09, TC-16</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>FR-10</td>
+<td>AC-12</td>
+<td>TC-19</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>FR-11</td>
+<td>AC-13</td>
+<td>TC-17</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>FR-12</td>
+<td>—</td>
+<td>TC-14 (reduced motion in CSS), TC-21</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>NFR-01</td>
+<td>AC-10</td>
+<td>TC-12, TC-13, TC-20</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>NFR-02</td>
+<td>AC-02</td>
+<td>TC-03, TC-12</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>NFR-03</td>
+<td>AC-11</td>
+<td>TC-07, TC-08, TC-14</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>NFR-05</td>
+<td>AC-12</td>
+<td>TC-09, TC-10, TC-15</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>NFR-06</td>
+<td>—</td>
+<td>TC-11</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>NFR-07</td>
+<td>—</td>
+<td>TC-01</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>NFR-08</td>
+<td>AC-04</td>
+<td>TC-04, TC-18</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>NFR-09</td>
+<td>—</td>
+<td>git tag v1.0 on GitHub; <code>npm run build</code> reproduces dist</td>
+<td>PASS</td>
+</tr>
+</tbody>
+</table>
+<h3>User test notes (TC-23 — fill in)</h3>
+<ul>
+<li>Tester (first name only / relation):</li>
+<li>Device and browser:</li>
+<li>Tasks completed:</li>
+<li>Problems / suggestions:</li>
+<li>Changes made after the test:</li>
+</ul>
+<hr />
+<h1>4. Agentic review</h1>
+<h2>Agentic code review (TSIS T7)</h2>
+<p><strong>Date:</strong> 2026-12-06, about 18:50
+<strong>Tool:</strong> Claude Code desktop, Claude Opus 5.5. It ran three project subagents in parallel, each defined in <code>.claude/agents/</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Agent</th>
+<th>What it checked</th>
+<th>Findings</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>requirements-reviewer</code></td>
+<td>Code against FR/NFR/AC, security, privacy, truthfulness, maintainability</td>
+<td>RR-01 … RR-13</td>
+</tr>
+<tr>
+<td><code>a11y-auditor</code></td>
+<td>WCAG 2.2 AA, with contrast ratios computed from the CSS</td>
+<td>A11Y-01 … A11Y-09</td>
+</tr>
+<tr>
+<td><code>i18n-reviewer</code></td>
+<td>kk/ru/en completeness, consistency, Kazakh orthography</td>
+<td>I18N-01 … I18N-16</td>
+</tr>
+</tbody>
+</table>
+<p>The agents could not edit files. Every important finding was checked against the code, the build or the live site before we acted on it.</p>
+<h3>Accepted suggestions (applied as the reviewer proposed)</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Finding</th>
+<th>Verification</th>
+<th>Change</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>RR-01</td>
+<td>The privacy statement said "no cookies", but InfinityFree sets an anti-bot <code>__test</code> cookie</td>
+<td>Confirmed on the live host (docs/launch.md, limitations 1–2)</td>
+<td>The statement in kk/ru/en now says the site sets no cookies of its own and the host sets one technical cookie</td>
+</tr>
+<tr>
+<td>RR-02</td>
+<td><code>WORK_PLAN.md</code> in the public repo contained two other people's email addresses</td>
+<td><code>grep</code> found them</td>
+<td>Removed them; the file now points to the brief</td>
+</tr>
+<tr>
+<td>RR-08</td>
+<td>The kicker said "Software engineering student", but the programme is "Computer Technology and Software"</td>
+<td>The curriculum PDF names the programme 6B06102 Computer Technology and Software</td>
+<td>The kicker now uses the programme name in all three languages</td>
+</tr>
+<tr>
+<td>A11Y-01</td>
+<td>The focus ring on the language switcher was clipped by <code>overflow:hidden</code></td>
+<td>Checked the CSS: the outline is drawn outside the link</td>
+<td>Added <code>outline-offset:-3px</code></td>
+</tr>
+<tr>
+<td>A11Y-02</td>
+<td>The sticky header could cover focused elements and <code>#privacy</code></td>
+<td>The header is sticky and there was no scroll padding</td>
+<td>Added <code>scroll-padding-top: 5rem</code></td>
+</tr>
+<tr>
+<td>A11Y-04</td>
+<td>If the module script fails, <code>.reveal</code> keeps the <code>&lt;h1&gt;</code> header hidden</td>
+<td>Confirmed: the <code>js</code> class comes from a separate inline script</td>
+<td>Removed <code>.reveal</code> from the page title, so the <code>&lt;h1&gt;</code> is always visible</td>
+</tr>
+<tr>
+<td>A11Y-06</td>
+<td>The language links' accessible names did not contain their visible text "ҚАЗ"</td>
+<td>Confirmed the visible text had <code>aria-hidden</code></td>
+<td>Names are now "ҚАЗ — Қазақша" and so on; the redundant <code>title</code> is removed</td>
+</tr>
+<tr>
+<td>A11Y-08</td>
+<td>The active nav item was shown only by a low-contrast gold underline</td>
+<td>Gold on paper is 1.44:1</td>
+<td>Active item is bold with an ink underline</td>
+</tr>
+<tr>
+<td>A11Y-09</td>
+<td>Language choices on the root page could overflow at 375 px</td>
+<td>Flex row with no wrap</td>
+<td>Added <code>flex-wrap: wrap</code></td>
+</tr>
+<tr>
+<td>I18N-02, I18N-03</td>
+<td>Root page description was in English on a <code>lang="kk"</code> page; the 404 page had no description</td>
+<td>Checked dist HTML</td>
+<td>Added <code>meta.root</code> key; 404 uses <code>meta.pages.notFound.description</code></td>
+</tr>
+<tr>
+<td>I18N-04, -05, -06, -07, -08, -09, -10, -11, -13, -14, -15, -16</td>
+<td>Kazakh/Russian wording, consistent terms, Russian grammar, English "Away from the keyboard"</td>
+<td>Read in context</td>
+<td>Applied the suggested texts; the owner should still proofread the kk items marked "needs native-speaker check"</td>
+</tr>
+</tbody>
+</table>
+<h3>Corrected suggestions (the idea was right, but the proposed fix was changed)</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Suggestion</th>
+<th>Why it was changed</th>
+<th>What was done</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>RR-07</td>
+<td>Add HSTS, Permissions-Policy and a strict CSP (<code>script-src 'self'</code>), moving the inline scripts out</td>
+<td>HSTS and Permissions-Policy are safe. A strict CSP from <code>.htaccess</code> would also apply to InfinityFree's anti-bot challenge page, which depends on its own inline JavaScript (verified while debugging DEF-03). It would also block Astro's inlined module script and the root language redirect. The site has no user input and no third-party scripts, so the extra protection is small and the risk of breaking the live site is high</td>
+<td>Added <code>Strict-Transport-Security</code> and <code>Permissions-Policy</code>. CSP is deferred and documented as a known limitation</td>
+</tr>
+<tr>
+<td>RR-03</td>
+<td>Remove or verify embellished claims ("read a lot", "folding, sewing…", "labs 1–10", "a bonus lab", "2024 – present")</td>
+<td>We checked each claim against evidence instead of deleting them all. The GitHub API shows Web-Dev has Lab1–4 and Lab7–10, so "labs 1–10" was <strong>false</strong> and was removed. Database-labs does contain <code>bonus_lab.sql</code>, so "bonus lab" is <strong>true</strong> and was kept. "Read a lot" and the bookbinding steps were rewritten in the owner's own words. "2024 – present" follows from "third year in December 2026" and stays, flagged for the owner to confirm</td>
+<td>Rewrote the false and unsupported parts, kept the verified ones</td>
+</tr>
+<tr>
+<td>I18N-01</td>
+<td>Rename Calculus to the official KBTU Kazakh name «Есептеу»</td>
+<td>«Есептеу» on its own reads as "calculation" to a general Kazakh reader</td>
+<td>«Есептеу 1 және 2 (математикалық талдау)»: the official name plus a clarification</td>
+</tr>
+<tr>
+<td>RR-10</td>
+<td>Delete unused keys <code>ui.ornamentAlt</code> and <code>meta.pages.notFound</code>, and fix the duplicate nav landmarks</td>
+<td><code>ornamentAlt</code> really was unused, so it was deleted. But I18N-03 showed <code>meta.pages.notFound</code> <em>should</em> be used, so it was wired into 404 instead of being deleted</td>
+<td>Deleted one key, used the other. The landmark part was rejected (see below)</td>
+</tr>
+</tbody>
+</table>
+<h3>Rejected suggestions</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Suggestion</th>
+<th>Reason, with evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>RR-04</td>
+<td>Relabel "completed subjects" as "subjects in the curriculum"</td>
+<td>The owner sent the curriculum file himself as "what I studied" (prompt log, 18:05) and is in his third year, so years 1–2 are done. The claim comes from the owner, not the AI</td>
+</tr>
+<tr>
+<td>RR-10 (landmarks)</td>
+<td>Render the nav only once, because two <code>nav</code> elements share <code>aria-label="Menu"</code></td>
+<td>Only one nav is ever in the accessibility tree: <code>.nav-desktop</code> is <code>display:none</code> below 70 rem and <code>.nav-toggle</code> is <code>display:none</code> above it, and <code>display:none</code> removes an element from the tree. Checked in the browser at 375 px and 1024 px</td>
+</tr>
+<tr>
+<td>RR-09</td>
+<td>Move the root <code>&lt;title&gt;</code> and "© 2026" into the i18n files</td>
+<td>The root page's title is deliberately trilingual, so it isn't untranslated text. The year has no language. Not worth the extra keys</td>
+</tr>
+<tr>
+<td>I18N-12</td>
+<td>Change «деректер базасы» to «деректер қоры»</td>
+<td>Both are used in Kazakh. «Деректер базасы» is the widespread form in Kazakhstani IT education, and changing it in four places without the official curriculum term could make the text less consistent. Left for the owner's native-speaker review</td>
+</tr>
+<tr>
+<td>RR-05, RR-06</td>
+<td>Add achievements and a public email</td>
+<td>Not rejected on the merits. Only the owner can supply these facts, and inventing them would break AGENTS.md. Recorded as backlog #9 and as open questions to the owner</td>
+</tr>
+</tbody>
+</table>
+<h3>Result</h3>
+<p>Build passes, <code>npm test</code> passes all automated checks (TC-02…TC-11), and the release is redeployed as v1.1.</p>
+<hr />
+<h1>5. Launch</h1>
+<h2>Launch record (TSIS T8)</h2>
+<ul>
+<li><strong>Public URL:</strong> https://adilkhan-baitursyn.infinityfree.io/</li>
+<li><strong>Repository:</strong> https://github.com/Baitursyndilkhan/Personal-website</li>
+<li><strong>Release tags:</strong> <code>v1.0</code> (first launch), <code>v1.1</code> (after agentic review fixes)</li>
+<li><strong>Launch date:</strong> 2026-12-06</li>
+<li><strong>Hosting:</strong> InfinityFree free plan, account <code>if0_43627618</code>, free subdomain on <code>infinityfree.io</code></li>
+<li><strong>Upload method:</strong> InfinityFree File Manager → "Zip &amp; Extract" of <code>site-v1.0.zip</code> (contents of <code>dist/</code>) into <code>htdocs/</code></li>
+</ul>
+<h3>Deployed-site checks (2026-12-06, built-in browser of Claude Code desktop)</h3>
+<table>
+<thead>
+<tr>
+<th>Check</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>All 18 pages (6 pages × kk/ru/en) return 200</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Each page has the correct <code>&lt;html lang&gt;</code> and translated <code>&lt;title&gt;</code></td>
+<td>PASS</td>
+</tr>
+<tr>
+<td><code>http://</code> redirects to <code>https://</code> (<code>.htaccess</code>)</td>
+<td>PASS — <code>http://…/kk/beyond/</code> → <code>https://…/kk/beyond/</code></td>
+</tr>
+<tr>
+<td>Unknown path returns 404 with the trilingual 404 page</td>
+<td>PASS — status 404</td>
+</tr>
+<tr>
+<td>Assets: avatar (image/webp), favicon (svg), CSS</td>
+<td>PASS — 200, correct content types</td>
+</tr>
+<tr>
+<td>Fonts PT Serif / PT Sans load; Kazakh letters render</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Document charset</td>
+<td>PASS — UTF-8</td>
+</tr>
+<tr>
+<td>Mobile 375 px: no horizontal scroll, menu works</td>
+<td>PASS — scrollWidth 375</td>
+</tr>
+<tr>
+<td>Root <code>/</code> redirects to browser language</td>
+<td>PASS — English browser → <code>/en/</code></td>
+</tr>
+</tbody>
+</table>
+<h3>Hosting limitations found</h3>
+<ol>
+<li><strong>Anti-bot check:</strong> InfinityFree serves a JavaScript cookie check (<code>__test</code>) before any file. Non-browser
+   clients (curl, link checkers, some crawlers) receive that page with status 200 instead of the real file, so
+   automated link checks must run in a real browser.</li>
+<li><strong>Cookie bound to the browser identity:</strong> when the user agent changed mid-session (mobile emulation) while the
+   HTML came from cache, the avatar request got the check page and the image did not show. A fresh load
+   (first visit on a real phone) passes the check and the image loads (verified, naturalWidth 640). Not a site defect.</li>
+<li><strong>DNS propagation:</strong> right after creation, the local resolver still returned an old address for the subdomain
+   while Google DNS (8.8.8.8) returned InfinityFree's server (185.27.134.97). InfinityFree warns this can take up to 72 h.</li>
+<li>Free plan: no server-side language negotiation needed (static site), daily hit limits apply.</li>
+</ol>
+<hr />
+<h1>6. Reflection</h1>
+<h2>Reflection (DRAFT — edit into your own words before submitting)</h2>
+<blockquote>
+<p>Draft written by the AI from what happened in this project. Change anything that does not match your experience; the brief grades <em>your</em> reflection. Target: 400–600 words.</p>
+</blockquote>
+<p>I built my trilingual personal website in one evening with Claude Code. The first thing I learned was that the deadline changes how you plan. The assistant read the brief and pointed out that the deadline was the same day, so instead of a long design phase we time-boxed every task. I still did the parts in the order the brief asks for, but in small slices: requirements, design, a first working version, deployment, then tests and a review.</p>
+<p>The most useful thing I did was to give the AI context instead of long prompts. I wrote AGENTS.md with the scope, commands, conventions and acceptance criteria, and added four project subagents and three skills. Because of this, later requests could be short ("go") and the AI still followed the rules: all text in three JSON files, no invented facts, no private data, contrast of at least 4.5:1. A build script fails if one language is missing a line, so I never had to search for untranslated text by hand.</p>
+<p>The biggest weakness of the AI was content. In the first draft it wrote plausible sentences about me that I never said, for example that I grew up in Taldykorgan and that volleyball "teaches teamwork". They sounded natural, which is exactly why they were dangerous. After that I added "truthful content only" as a rule, and during the review we checked every claim against evidence. One claim, "labs 1–10", turned out to be false when we looked at my GitHub repository, because some labs are missing. A personal website is a public statement about me, so I am responsible for every line, not the AI.</p>
+<p>Deployment was harder than coding. InfinityFree's free subdomain did not open on my computer because my network still had an old DNS answer. The AI did not guess: it compared answers from my provider and from five public DNS services and showed that only my network was wrong. The host also sets an anti-bot cookie, which made my privacy text ("no cookies") false. I would not have noticed this without the agentic review.</p>
+<p>The agentic review taught me not to accept suggestions automatically. I accepted most findings, such as the clipped focus ring and the sticky header hiding focused elements. I corrected some: a strict Content-Security-Policy would have broken the host's anti-bot page, so I added only HSTS and Permissions-Policy. I rejected others, for example a "duplicate navigation" warning, because one of the two menus is always hidden with display:none. Each decision needed a reason I could check.</p>
+<p>If I did this again, I would start the hosting account first, because DNS needs time, and I would write the content myself in English before asking the AI to build anything. I would also ask a native speaker to read the Kazakh and Russian pages earlier instead of at the end.</p>
+<p>Overall, vibe coding made me fast, but not careless only because of the checks: the parity script, automated tests on the built site, browser checks at 375 px, and a review I had to judge myself. The AI wrote most of the code; I made the decisions and I am accountable for the result.</p></body></html>

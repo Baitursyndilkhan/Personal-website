@@ -1,0 +1,26 @@
+Software Engineering - TSIS #01 - Baitursyn Adilkhan
+Vibe-coded personal website — demo information
+
+Public HTTPS URL:     https://adilkhan-baitursyn.infinityfree.io/
+Repository:           https://github.com/Baitursyndilkhan/Personal-website
+Final release tag:    v1.1
+Final commit:         b242cda3e98352eef60ee73bc6f2bba99d75d662 (deployed site, tag v1.1); later commits add documents only
+Launch date:          2026-12-06
+Vibe coding tool:     Claude Code (desktop app), model Claude Opus 5.5
+Hosting:              InfinityFree free plan, free subdomain (no purchased domain or subscription)
+
+Test credentials:     none — the site has no login.
+
+Languages:            Kazakh /kk/, Russian /ru/, English /en/ (the root URL redirects to the browser language)
+
+Known limitations:
+1. New subdomain (created 2026-12-06). If the site does not open, DNS may still be propagating
+   (InfinityFree says up to 72 hours). Please try another network or mobile data.
+2. InfinityFree shows a short JavaScript anti-bot check on the first visit and sets one technical
+   cookie (__test). Tools that are not browsers (curl, link checkers) receive that check page instead of the site.
+3. No Content-Security-Policy header: a strict CSP would break InfinityFree's anti-bot page and the inline
+   language-redirect script (see the agentic review, RR-07). HSTS, X-Frame-Options, nosniff,
+   Referrer-Policy and Permissions-Policy are set.
+4. The profile picture is an illustrative image whose original source is unknown (recorded in LICENSES.md).
+5. No achievements and no public email are listed yet (backlog #9).
+6. The Kazakh and Russian texts were drafted with AI help; see the test log (TC-24) for the native-speaker proofread.
