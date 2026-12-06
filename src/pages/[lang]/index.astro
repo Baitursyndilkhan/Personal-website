@@ -1,0 +1,36 @@
+---
+import Base from '../../layouts/Base.astro';
+import Ornament from '../../components/Ornament.astro';
+import { langPaths, pageUrl, t, type Lang } from '../../i18n';
+export const getStaticPaths = langPaths;
+const lang = Astro.params.lang as Lang;
+const d = t(lang);
+const m = d.meta.pages.home;
+const cards = ['about', 'learning', 'projects', 'beyond', 'contact'] as const;
+---
+<Base lang={lang} page="home" title={m.title} description={m.description}>
+  <section class="hero">
+    <Ornament variant="corner" class="hero-ornament" />
+    <div class="hero-text">
+      <p class="kicker">{d.home.kicker}</p>
+      <h1 class="hero-name">{d.home.name}</h1>
+      <p class="hero-intro">{d.home.intro}</p>
+      <p class="hero-outside">{d.home.outside}</p>
+    </div>
+    <figure class="hero-photo">
+      <img src="/img/avatar.webp" alt={d.ui.photoAlt} width="320" height="320" loading="eager" decoding="async" />
+    </figure>
+  </section>
+  <Ornament />
+  <ol class="index-cards">
+    {cards.map((c, i) => (
+      <li class="reveal">
+        <a href={pageUrl(lang, c)}>
+          <span class="section-number" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+          <span class="card-title">{d.ui.nav[c]}</span>
+          <span class="card-text">{d.home.cards[c]}</span>
+        </a>
+      </li>
+    ))}
+  </ol>
+</Base>

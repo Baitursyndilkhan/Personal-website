@@ -1,0 +1,28 @@
+---
+// One 404 page for all languages (InfinityFree serves a single ErrorDocument). All three versions are shown.
+import '@fontsource/pt-serif/700.css';
+import '@fontsource/pt-sans/400.css';
+import '../styles/global.css';
+import { languages, pageUrl, t } from '../i18n';
+---
+<!doctype html>
+<html lang="kk">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{t('kk').notFound.title} · {t('ru').notFound.title} · {t('en').notFound.title}</title>
+    <meta name="robots" content="noindex" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <main id="main" class="not-found">
+      <p class="section-number" aria-hidden="true">404</p>
+      {languages.map((l) => (
+        <section lang={l}>
+          <h1>{t(l).notFound.title}</h1>
+          <p>{t(l).notFound.text} <a href={pageUrl(l, 'home')}>{t(l).notFound.back}</a></p>
+        </section>
+      ))}
+    </main>
+  </body>
+</html>

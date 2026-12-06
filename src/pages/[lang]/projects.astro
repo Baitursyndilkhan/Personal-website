@@ -1,0 +1,22 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageTitle from '../../components/PageTitle.astro';
+import { langPaths, t, type Lang } from '../../i18n';
+export const getStaticPaths = langPaths;
+const lang = Astro.params.lang as Lang;
+const d = t(lang);
+const m = d.meta.pages.projects;
+---
+<Base lang={lang} page="projects" title={m.title} description={m.description}>
+  <PageTitle number="03" title={d.projects.title} lead={d.projects.lead} />
+  <ul class="project-list">
+    {d.projects.items.map((p) => (
+      <li class="project reveal">
+        <h2>{p.name}</h2>
+        <p>{p.desc}</p>
+        <p class="stack">{p.stack}</p>
+        <a href={p.url} rel="noopener">{d.ui.openRepo}<span class="sr-only">: {p.name}</span> →</a>
+      </li>
+    ))}
+  </ul>
+</Base>

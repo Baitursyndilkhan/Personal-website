@@ -1,0 +1,28 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageTitle from '../../components/PageTitle.astro';
+import { langPaths, t, type Lang } from '../../i18n';
+export const getStaticPaths = langPaths;
+const lang = Astro.params.lang as Lang;
+const d = t(lang);
+const m = d.meta.pages.about;
+---
+<Base lang={lang} page="about" title={m.title} description={m.description}>
+  <PageTitle number="01" title={d.about.title} lead={d.about.lead} />
+  <ol class="timeline">
+    {d.about.timeline.map((s) => (
+      <li class="reveal">
+        <p class="period">{s.period}</p>
+        <div>
+          <h2>{s.title}</h2>
+          <p class="place">{s.place}</p>
+          <p>{s.text}</p>
+        </div>
+      </li>
+    ))}
+  </ol>
+  <section class="plans reveal" aria-labelledby="plans">
+    <h2 id="plans">{d.about.plansTitle}</h2>
+    {d.about.plans.map((p) => <p>{p}</p>)}
+  </section>
+</Base>

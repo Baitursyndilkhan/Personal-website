@@ -1,0 +1,24 @@
+---
+import { languages, languageNames, pageUrl, t, type Lang, type PageKey } from '../i18n';
+interface Props { lang: Lang; page: PageKey | null }
+const { lang, page } = Astro.props;
+const ui = t(lang).ui;
+---
+<nav class="lang-switcher" aria-label={ui.langLabel}>
+  <ul>
+    {languages.map((l) => (
+      <li>
+        <a
+          href={page ? pageUrl(l, page) : pageUrl(l, 'home')}
+          hreflang={l}
+          lang={l}
+          aria-current={l === lang ? 'true' : undefined}
+          title={languageNames[l].full}
+        >
+          <span aria-hidden="true">{languageNames[l].short}</span>
+          <span class="sr-only">{languageNames[l].full}</span>
+        </a>
+      </li>
+    ))}
+  </ul>
+</nav>

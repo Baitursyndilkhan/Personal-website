@@ -1,0 +1,16 @@
+---
+import { pageUrl, t, type Lang } from '../i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const d = t(lang);
+---
+<footer class="site-footer">
+  <div class="footer-inner">
+    <p>© 2026 {d.meta.siteName}</p>
+    <ul>
+      <li><a href={`${pageUrl(lang, 'contact')}#privacy`}>{d.ui.footerPrivacy}</a></li>
+      <li><a href="https://github.com/Baitursyndilkhan" rel="noopener">{d.ui.footerSource}</a></li>
+    </ul>
+    <p class="footer-note">{d.ui.footerNote}</p>
+  </div>
+</footer>

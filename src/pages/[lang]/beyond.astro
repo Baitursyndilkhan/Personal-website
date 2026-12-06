@@ -1,0 +1,20 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageTitle from '../../components/PageTitle.astro';
+import { langPaths, t, type Lang } from '../../i18n';
+export const getStaticPaths = langPaths;
+const lang = Astro.params.lang as Lang;
+const d = t(lang);
+const m = d.meta.pages.beyond;
+---
+<Base lang={lang} page="beyond" title={m.title} description={m.description}>
+  <PageTitle number="04" title={d.beyond.title} lead={d.beyond.lead} />
+  <div class="beyond-grid">
+    {d.beyond.items.map((b, i) => (
+      <section class={`beyond-item reveal ${i === 0 ? 'feature' : ''}`}>
+        <h2>{b.title}</h2>
+        <p>{b.text}</p>
+      </section>
+    ))}
+  </div>
+</Base>

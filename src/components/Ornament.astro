@@ -1,0 +1,23 @@
+---
+// Own SVG rendition of the Kazakh "qoshqar-müiz" (ram's horn) motif. Drawn for this site — no external asset.
+interface Props { variant?: 'divider' | 'corner'; class?: string }
+const { variant = 'divider', class: cls = '' } = Astro.props;
+---
+{variant === 'divider' ? (
+  <div class={`ornament-divider ${cls}`} aria-hidden="true">
+    <span class="rule"></span>
+    <svg viewBox="0 0 120 40" width="120" height="40" focusable="false">
+      <path class="horn" d="M60 34 C60 20 48 12 38 14 C28 16 26 28 34 30 C40 31 42 24 37 22
+                             M60 34 C60 20 72 12 82 14 C92 16 94 28 86 30 C80 31 78 24 83 22
+                             M60 34 L60 6 M54 10 L60 4 L66 10" />
+    </svg>
+    <span class="rule"></span>
+  </div>
+) : (
+  <svg class={`ornament-corner ${cls}`} viewBox="0 0 200 200" aria-hidden="true" focusable="false">
+    <path class="horn draw" d="M100 190 C100 120 60 80 30 90 C0 100 10 150 45 145 C70 141 68 110 48 112
+                                M100 190 C100 120 140 80 170 90 C200 100 190 150 155 145 C130 141 132 110 152 112
+                                M100 190 L100 30 M80 50 L100 25 L120 50
+                                M100 120 C85 105 85 85 100 75 C115 85 115 105 100 120" />
+  </svg>
+)}

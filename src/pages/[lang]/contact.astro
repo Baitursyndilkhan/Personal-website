@@ -1,0 +1,19 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageTitle from '../../components/PageTitle.astro';
+import { langPaths, t, type Lang } from '../../i18n';
+export const getStaticPaths = langPaths;
+const lang = Astro.params.lang as Lang;
+const d = t(lang);
+const m = d.meta.pages.contact;
+---
+<Base lang={lang} page="contact" title={m.title} description={m.description}>
+  <PageTitle number="05" title={d.contact.title} lead={d.contact.lead} />
+  <ul class="contact-links reveal">
+    {d.contact.links.map((l) => <li><a href={l.url} rel="noopener">{l.label}</a></li>)}
+  </ul>
+  <section id="privacy" class="privacy reveal" aria-labelledby="privacy-title">
+    <h2 id="privacy-title">{d.contact.privacyTitle}</h2>
+    {d.contact.privacy.map((p) => <p>{p}</p>)}
+  </section>
+</Base>

@@ -1,0 +1,252 @@
+{
+  "meta": {
+    "siteName": "Adilkhan Baitursyn",
+    "pages": {
+      "home": {
+        "title": "Adilkhan Baitursyn — software engineering student at KBTU",
+        "description": "Personal website of Adilkhan Baitursyn, third-year Computer Technology and Software student at KBTU, future machine learning engineer."
+      },
+      "about": {
+        "title": "Journey — Adilkhan Baitursyn",
+        "description": "Education path: Bilim-Innovation Lyceum in Taldykorgan, then KBTU, and plans for machine learning."
+      },
+      "learning": {
+        "title": "Learning — Adilkhan Baitursyn",
+        "description": "Subjects completed in the KBTU Computer Technology and Software programme, and what I am studying now."
+      },
+      "projects": {
+        "title": "Projects — Adilkhan Baitursyn",
+        "description": "Course projects and labs on GitHub: web development, databases and this website."
+      },
+      "beyond": {
+        "title": "Beyond class — Adilkhan Baitursyn",
+        "description": "Bookbinding, reading, volleyball and football."
+      },
+      "contact": {
+        "title": "Contact — Adilkhan Baitursyn",
+        "description": "Professional links and the privacy statement of this website."
+      },
+      "notFound": {
+        "title": "Page not found — Adilkhan Baitursyn",
+        "description": "This page does not exist."
+      }
+    }
+  },
+  "ui": {
+    "nav": {
+      "home": "Home",
+      "about": "Journey",
+      "learning": "Learning",
+      "projects": "Projects",
+      "beyond": "Beyond class",
+      "contact": "Contact"
+    },
+    "langLabel": "Language",
+    "skip": "Skip to content",
+    "menu": "Menu",
+    "openRepo": "Open on GitHub",
+    "footerPrivacy": "Privacy statement",
+    "footerSource": "Source code",
+    "footerNote": "Built with Astro as a KBTU Software Engineering assignment (TSIS #01).",
+    "photoAlt": "Profile picture: a smiling cat in a denim cap holding a yellow flower",
+    "ornamentAlt": ""
+  },
+  "home": {
+    "kicker": "Software engineering student · KBTU · Almaty",
+    "name": "Adilkhan Baitursyn",
+    "intro": "I am a third-year student of Computer Technology and Software at Kazakh-British Technical University (KBTU). Before KBTU I studied at Bilim-Innovation Lyceum in Taldykorgan. My goal is to become a machine learning engineer.",
+    "outside": "Away from the keyboard I bind books by hand, read a lot, and have played volleyball and football.",
+    "cards": {
+      "about": "From Taldykorgan to KBTU, and where I want to go next.",
+      "learning": "The subjects I have completed and the ones I am taking now.",
+      "projects": "Labs and course projects, with code on GitHub.",
+      "beyond": "Bookbinding, books and team sports.",
+      "contact": "How to reach me, and what this site does with your data."
+    }
+  },
+  "about": {
+    "title": "Journey",
+    "lead": "A short timeline of my education so far and the direction I am heading.",
+    "timeline": [
+      {
+        "period": "School years",
+        "title": "Bilim-Innovation Lyceum",
+        "place": "Taldykorgan",
+        "text": "My secondary education, at a lyceum in Taldykorgan."
+      },
+      {
+        "period": "2024 – present",
+        "title": "Kazakh-British Technical University (KBTU)",
+        "place": "Almaty",
+        "text": "Bachelor's programme 6B06102 “Computer Technology and Software”. I have completed the first two years: programming, mathematics and systems courses."
+      },
+      {
+        "period": "Now",
+        "title": "Third year, first semester",
+        "place": "KBTU",
+        "text": "Software engineering, computer architecture, differential equations and electrical engineering."
+      }
+    ],
+    "plansTitle": "Future plans",
+    "plans": [
+      "I want to become a machine learning engineer.",
+      "The courses I have taken — statistics, linear algebra, algorithms and databases — are the foundation I am building that path on."
+    ]
+  },
+  "learning": {
+    "title": "Learning",
+    "lead": "Subjects from the KBTU curriculum that I have completed (years 1–2), grouped by area, and what I am studying this semester.",
+    "groups": [
+      {
+        "name": "Programming and software",
+        "items": [
+          {
+            "name": "Programming Principles 1 and 2",
+            "desc": "Fundamentals of programming: variables, control flow, functions, memory and basic program design."
+          },
+          {
+            "name": "Algorithms and Data Structures",
+            "desc": "Sorting, searching, trees, graphs, hashing and analysing time and memory complexity."
+          },
+          {
+            "name": "Object-Oriented Programming and Design",
+            "desc": "Classes, inheritance, interfaces and design principles for maintainable code."
+          },
+          {
+            "name": "Web Development",
+            "desc": "Building web pages and applications with HTML, CSS and JavaScript."
+          },
+          {
+            "name": "Databases",
+            "desc": "Relational modelling, SQL queries, constraints and transactions."
+          },
+          {
+            "name": "Operating Systems and System Programming",
+            "desc": "Processes, threads, memory management, file systems and system calls."
+          }
+        ]
+      },
+      {
+        "name": "Mathematics and science",
+        "items": [
+          {
+            "name": "Calculus 1 and 2",
+            "desc": "Limits, derivatives, integrals and series."
+          },
+          {
+            "name": "Linear Algebra for Engineers",
+            "desc": "Vectors, matrices, systems of equations and eigenvalues."
+          },
+          {
+            "name": "Discrete Structures",
+            "desc": "Logic, sets, combinatorics, relations and graph theory."
+          },
+          {
+            "name": "Statistics",
+            "desc": "Probability, distributions, estimation and hypothesis testing."
+          },
+          {
+            "name": "Physics 1",
+            "desc": "Mechanics and the basics of physical modelling."
+          }
+        ]
+      },
+      {
+        "name": "General education",
+        "items": [
+          {
+            "name": "Information and Communication Technology",
+            "desc": "Computer systems, networks and digital tools."
+          },
+          {
+            "name": "History of Kazakhstan",
+            "desc": "The history of Kazakhstan from ancient times to the present."
+          },
+          {
+            "name": "Socio-political knowledge",
+            "desc": "Political science, sociology, cultural studies and psychology."
+          },
+          {
+            "name": "English and Kazakh language",
+            "desc": "Academic and professional communication."
+          }
+        ]
+      }
+    ],
+    "nowTitle": "This semester",
+    "now": [
+      "Software Engineering",
+      "Computer Architecture",
+      "Differential Equations",
+      "Foundations of Electrical Engineering 1",
+      "Philosophy"
+    ]
+  },
+  "projects": {
+    "title": "Projects",
+    "lead": "Course work I keep public on GitHub. Each link opens the repository.",
+    "items": [
+      {
+        "name": "Web-Dev",
+        "desc": "Lab assignments from the Web Development course (labs 1–10).",
+        "stack": "HTML · CSS · JavaScript",
+        "url": "https://github.com/Baitursyndilkhan/Web-Dev"
+      },
+      {
+        "name": "Database-labs",
+        "desc": "Lab assignments from the Databases course: SQL queries, data manipulation and a bonus lab.",
+        "stack": "SQL",
+        "url": "https://github.com/Baitursyndilkhan/Database-labs"
+      },
+      {
+        "name": "This website",
+        "desc": "A trilingual personal site built for TSIS #01 with a documented AI-assisted workflow: requirements, design, tests and deployment.",
+        "stack": "Astro · HTML · CSS",
+        "url": "https://github.com/Baitursyndilkhan"
+      }
+    ]
+  },
+  "beyond": {
+    "title": "Beyond class",
+    "lead": "What I do when I am not studying.",
+    "items": [
+      {
+        "title": "Bookbinding",
+        "text": "I make books by hand — folding, sewing and covering the pages myself. So far I have bound several books and notebooks."
+      },
+      {
+        "title": "Reading",
+        "text": "I love reading books."
+      },
+      {
+        "title": "Volleyball",
+        "text": "I have played volleyball."
+      },
+      {
+        "title": "Football",
+        "text": "I have played football as well."
+      }
+    ]
+  },
+  "contact": {
+    "title": "Contact",
+    "lead": "The best way to see my work and reach me is GitHub.",
+    "links": [
+      {
+        "label": "GitHub — Baitursyndilkhan",
+        "url": "https://github.com/Baitursyndilkhan"
+      }
+    ],
+    "privacyTitle": "Privacy statement",
+    "privacy": [
+      "This website does not use cookies, analytics or third-party scripts, and it does not collect any data from visitors.",
+      "I publish only information I am comfortable sharing. Phone number, home address, grades and documents are intentionally not shown.",
+      "The profile picture is an illustrative image, not a photo of me."
+    ]
+  },
+  "notFound": {
+    "title": "Page not found",
+    "text": "This page does not exist. Go back to the home page.",
+    "back": "Home page"
+  }
+}

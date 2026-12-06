@@ -1,0 +1,30 @@
+---
+import { pageSlugs, pageUrl, t, type Lang, type PageKey } from '../i18n';
+import LangSwitcher from './LangSwitcher.astro';
+interface Props { lang: Lang; page: PageKey | null }
+const { lang, page } = Astro.props;
+const d = t(lang);
+---
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href={pageUrl(lang, 'home')}>{d.meta.siteName}</a>
+    <details class="nav-toggle">
+      <summary>{d.ui.menu}</summary>
+      <nav aria-label={d.ui.menu}>
+        <ul class="nav-list">
+          {pageSlugs.map((p) => (
+            <li><a href={pageUrl(lang, p)} aria-current={p === page ? 'page' : undefined}>{d.ui.nav[p]}</a></li>
+          ))}
+        </ul>
+      </nav>
+    </details>
+    <nav class="nav-desktop" aria-label={d.ui.menu}>
+      <ul class="nav-list">
+        {pageSlugs.map((p) => (
+          <li><a href={pageUrl(lang, p)} aria-current={p === page ? 'page' : undefined}>{d.ui.nav[p]}</a></li>
+        ))}
+      </ul>
+    </nav>
+    <LangSwitcher lang={lang} page={page} />
+  </div>
+</header>

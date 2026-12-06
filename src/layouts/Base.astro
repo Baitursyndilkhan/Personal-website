@@ -1,0 +1,56 @@
+---
+import '@fontsource/pt-serif/400.css';
+import '@fontsource/pt-serif/700.css';
+import '@fontsource/pt-sans/400.css';
+import '@fontsource/pt-sans/700.css';
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { languages, pageUrl, t, type Lang, type PageKey } from '../i18n';
+
+interface Props { lang: Lang; page: PageKey | null; title: string; description: string }
+const { lang, page, title, description } = Astro.props;
+const d = t(lang);
+const site = Astro.site;
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="color-scheme" content="light" />
+    <meta name="theme-color" content="#F7F3EC" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    {page && languages.map((l) => (
+      <link rel="alternate" hreflang={l} href={new URL(pageUrl(l, page), site)} />
+    ))}
+    {page && <link rel="canonical" href={new URL(pageUrl(lang, page), site)} />}
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:locale" content={lang === 'kk' ? 'kk_KZ' : lang === 'ru' ? 'ru_RU' : 'en_US'} />
+    <script is:inline>document.documentElement.classList.add('js');</script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">{d.ui.skip}</a>
+    <Header lang={lang} page={page} />
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+    <Footer lang={lang} />
+    <script>
+      // Reveal-on-scroll. Content is visible without JS; motion is skipped when the user prefers reduced motion.
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const els = document.querySelectorAll('.reveal');
+      if (reduce || !('IntersectionObserver' in window)) {
+        els.forEach((el) => el.classList.add('is-visible'));
+      } else {
+        const io = new IntersectionObserver((entries) => {
+          for (const e of entries) if (e.isIntersecting) { e.target.classList.add('is-visible'); io.unobserve(e.target); }
+        }, { rootMargin: '0px 0px -10% 0px' });
+        els.forEach((el) => io.observe(el));
+      }
+    </script>
+  </body>
+</html>
