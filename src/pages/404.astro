@@ -12,14 +12,15 @@ import { languages, pageUrl, t } from '../i18n';
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{t('kk').notFound.title} · {t('ru').notFound.title} · {t('en').notFound.title}</title>
     <meta name="robots" content="noindex" />
+    <meta name="description" content={t('kk').meta.pages.notFound.description} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   </head>
   <body>
     <main id="main" class="not-found">
       <p class="section-number" aria-hidden="true">404</p>
-      {languages.map((l) => (
+      {languages.map((l, i) => (
         <section lang={l}>
-          <h1>{t(l).notFound.title}</h1>
+          {i === 0 ? <h1>{t(l).notFound.title}</h1> : <h2>{t(l).notFound.title}</h2>}
           <p>{t(l).notFound.text} <a href={pageUrl(l, 'home')}>{t(l).notFound.back}</a></p>
         </section>
       ))}

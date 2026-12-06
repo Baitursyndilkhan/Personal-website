@@ -13,10 +13,8 @@ const ui = t(lang).ui;
           hreflang={l}
           lang={l}
           aria-current={l === lang ? 'true' : undefined}
-          title={languageNames[l].full}
         >
-          <span aria-hidden="true">{languageNames[l].short}</span>
-          <span class="sr-only">{languageNames[l].full}</span>
+          {languageNames[l].short}<span class="sr-only"> — {languageNames[l].full}</span>
         </a>
       </li>
     ))}

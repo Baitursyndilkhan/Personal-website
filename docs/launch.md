@@ -2,7 +2,7 @@
 
 - **Public URL:** https://adilkhan-baitursyn.infinityfree.io/
 - **Repository:** https://github.com/Baitursyndilkhan/Personal-website
-- **Release tag:** `v1.0` (see `git rev-parse v1.0` for the commit identifier)
+- **Release tags:** `v1.0` (first launch), `v1.1` (after agentic review fixes)
 - **Launch date:** 2026-12-06
 - **Hosting:** InfinityFree free plan, account `if0_43627618`, free subdomain on `infinityfree.io`
 - **Upload method:** InfinityFree File Manager → "Zip & Extract" of `site-v1.0.zip` (contents of `dist/`) into `htdocs/`

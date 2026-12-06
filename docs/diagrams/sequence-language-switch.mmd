@@ -1,0 +1,29 @@
+%% Sequence diagram: visitor opens the site and switches language (FR-02, FR-03, FR-10, NFR-05)
+sequenceDiagram
+    actor V as Visitor
+    participant B as Browser
+    participant A as InfinityFree (Apache + .htaccess)
+    participant R as Root page /index.html
+    participant P as Static page /<lang>/<page>/index.html
+
+    V->>B: Open http://adilkhan-baitursyn.infinityfree.io/
+    B->>A: GET / (HTTP)
+    A-->>B: 301 → https://…/ (RewriteRule, HTTPS only)
+    B->>A: GET / (HTTPS)
+    A-->>B: anti-bot cookie check (first visit only)
+    B->>A: GET / with __test cookie
+    A-->>B: 200 /index.html
+    B->>R: run inline script
+    R->>R: read navigator.languages → first of kk / ru / en, else kk
+    R-->>B: location.replace("/en/")
+    B->>A: GET /en/
+    A-->>B: 200 /en/index.html (lang="en", English title)
+    V->>B: Click "Learning"
+    B->>A: GET /en/learning/
+    A-->>B: 200 page with switcher links /kk/learning/, /ru/learning/, /en/learning/
+    V->>B: Click "ҚАЗ"
+    B->>A: GET /kk/learning/
+    A-->>B: 200 /kk/learning/index.html (lang="kk", Kazakh title)
+    V->>B: Open a wrong URL /xyz/
+    B->>A: GET /xyz/
+    A-->>B: 404 + /404.html (kk, ru, en text)

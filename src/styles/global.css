@@ -3,10 +3,10 @@
 :root {
   --paper: #f7f3ec;
   --paper-deep: #efe8dc;
-  --ink: #1b1f24;          /* 15.6:1 on paper */
+  --ink: #1b1f24;          /* 15.0:1 on paper */
   --ink-soft: #4a5058;     /* 7.4:1 on paper */
   --sky: #00afca;          /* decorative only */
-  --sky-text: #006b7d;     /* 5.9:1 on paper — links */
+  --sky-text: #006b7d;     /* 5.6:1 on paper — links */
   --sun: #fec50c;          /* highlights / ornament only, never text on paper */
   --line: #d9cfbf;
 
@@ -26,7 +26,7 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 5rem; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
 body {
@@ -77,7 +77,7 @@ a:hover { text-decoration-thickness: 2px; }
 .nav-list { list-style: none; margin: 0; padding: 0; display: flex; gap: 0.25rem 1.1rem; flex-wrap: wrap; }
 .nav-list a { color: var(--ink-soft); text-decoration: none; font-size: var(--step--1); padding-block: 0.3rem; }
 .nav-list a:hover { color: var(--ink); }
-.nav-list a[aria-current='page'] { color: var(--ink); box-shadow: inset 0 -2px 0 var(--sun); }
+.nav-list a[aria-current='page'] { color: var(--ink); font-weight: 700; box-shadow: inset 0 -2px 0 var(--ink); }
 
 .nav-toggle { display: none; position: relative; }
 .nav-toggle summary {
@@ -97,6 +97,7 @@ a:hover { text-decoration-thickness: 2px; }
   display: block; padding: 0.3rem 0.6rem; font-size: 0.8rem; letter-spacing: 0.06em;
   color: var(--ink-soft); text-decoration: none; font-weight: 700;
 }
+.lang-switcher a:focus-visible { outline-offset: -3px; }
 .lang-switcher a[aria-current='true'] { background: var(--ink); color: var(--paper); }
 .lang-switcher a:hover:not([aria-current]) { background: var(--paper-deep); color: var(--ink); }
 
@@ -203,7 +204,7 @@ main:focus { outline: none; }
 /* ---------- 404 / root ---------- */
 .not-found { padding-block: 15vh; }
 .not-found section { margin-bottom: 2rem; }
-.lang-choice { list-style: none; padding: 0; display: flex; gap: 1.5rem; font-size: var(--step-2); font-family: var(--font-display); }
+.lang-choice { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 1.5rem; font-size: var(--step-2); font-family: var(--font-display); }
 
 /* ---------- footer ---------- */
 .site-footer { border-top: 1px solid var(--line); background: var(--paper-deep); }

@@ -3,7 +3,7 @@ import Ornament from './Ornament.astro';
 interface Props { number: string; title: string; lead?: string }
 const { number, title, lead } = Astro.props;
 ---
-<header class="page-title reveal">
+<header class="page-title">
   <p class="section-number" aria-hidden="true">{number}</p>
   <h1>{title}</h1>
   {lead && <p class="lead">{lead}</p>}

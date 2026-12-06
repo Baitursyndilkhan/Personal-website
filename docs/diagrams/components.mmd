@@ -1,0 +1,38 @@
+%% Component diagram: build-time architecture (Astro static site generation)
+flowchart LR
+    subgraph Content["Content (src/i18n)"]
+        KK[kk.json]
+        RU[ru.json]
+        EN[en.json]
+        IDX["index.ts<br/>languages, t(lang), pageUrl()"]
+    end
+    CHK["scripts/check-i18n.mjs<br/>parity check (prebuild)"]
+    subgraph Presentation["Presentation (src)"]
+        BASE["layouts/Base.astro<br/>html lang, title, meta, hreflang,<br/>skip link, reveal script"]
+        HDR[components/Header.astro]
+        LS[components/LangSwitcher.astro]
+        FTR[components/Footer.astro]
+        PT[components/PageTitle.astro]
+        ORN["components/Ornament.astro<br/>(own SVG)"]
+        CSS["styles/global.css<br/>design tokens"]
+        PAGES["pages/[lang]/index, about, learning,<br/>projects, beyond, contact (.astro)"]
+        ROOT["pages/index.astro<br/>language redirect"]
+        NF[pages/404.astro]
+    end
+    PUB["public/<br/>.htaccess, favicon.svg, img/avatar.webp"]
+    FONTS["@fontsource PT Serif / PT Sans<br/>(OFL)"]
+    BUILD(("astro build"))
+    DIST["dist/ — 20 static HTML pages,<br/>CSS, fonts, assets"]
+    HOST["InfinityFree htdocs<br/>HTTPS subdomain"]
+
+    KK & RU & EN --> IDX
+    KK & RU & EN --> CHK
+    CHK --> BUILD
+    IDX --> PAGES & ROOT & NF & HDR & LS & FTR
+    PAGES --> BASE
+    BASE --> HDR --> LS
+    BASE --> FTR
+    PAGES --> PT --> ORN
+    BASE --> CSS
+    BASE --> FONTS
+    PAGES & ROOT & NF & PUB --> BUILD --> DIST -->|"zip upload<br/>File Manager"| HOST

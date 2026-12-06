@@ -30,7 +30,8 @@
         "title": "Page not found — Adilkhan Baitursyn",
         "description": "This page does not exist."
       }
-    }
+    },
+    "root": "Personal website of Adilkhan Baitursyn — Қазақша, Русский, English."
   },
   "ui": {
     "nav": {
@@ -48,14 +49,13 @@
     "footerPrivacy": "Privacy statement",
     "footerSource": "Source code",
     "footerNote": "Built with Astro as a KBTU Software Engineering assignment (TSIS #01).",
-    "photoAlt": "Profile picture: a smiling cat in a denim cap holding a yellow flower",
-    "ornamentAlt": ""
+    "photoAlt": "Profile picture: a smiling cat in a denim cap holding a yellow flower"
   },
   "home": {
-    "kicker": "Software engineering student · KBTU · Almaty",
+    "kicker": "Computer Technology and Software student · KBTU · Almaty",
     "name": "Adilkhan Baitursyn",
     "intro": "I am a third-year student of Computer Technology and Software at Kazakh-British Technical University (KBTU). Before KBTU I studied at Bilim-Innovation Lyceum in Taldykorgan. My goal is to become a machine learning engineer.",
-    "outside": "Away from the keyboard I bind books by hand, read a lot, and have played volleyball and football.",
+    "outside": "Outside class I bind books by hand and love reading; I have also played volleyball and football.",
     "cards": {
       "about": "From Taldykorgan to KBTU, and where I want to go next.",
       "learning": "The subjects I have completed and the ones I am taking now.",
@@ -188,7 +188,7 @@
     "items": [
       {
         "name": "Web-Dev",
-        "desc": "Lab assignments from the Web Development course (labs 1–10).",
+        "desc": "Lab assignments from the Web Development course.",
         "stack": "HTML · CSS · JavaScript",
         "url": "https://github.com/Baitursyndilkhan/Web-Dev"
       },
@@ -212,7 +212,7 @@
     "items": [
       {
         "title": "Bookbinding",
-        "text": "I make books by hand — folding, sewing and covering the pages myself. So far I have bound several books and notebooks."
+        "text": "I make books and notebooks by hand. I have already made several of them."
       },
       {
         "title": "Reading",
@@ -239,7 +239,7 @@
     ],
     "privacyTitle": "Privacy statement",
     "privacy": [
-      "This website does not use cookies, analytics or third-party scripts, and it does not collect any data from visitors.",
+      "This website sets no cookies of its own and uses no analytics or third-party scripts. The free host (InfinityFree) sets one technical cookie to block bots; it is not used to track you.",
       "I publish only information I am comfortable sharing. Phone number, home address, grades and documents are intentionally not shown.",
       "The profile picture is an illustrative image, not a photo of me."
     ]

@@ -3,7 +3,7 @@
 **Deadline (from the brief, p.52): December 06, 2026 23:59:59 — today.**
 Plan below is time-boxed for tonight (~6 h from 18:00). If your real deadline is later, the same phases stretch to two iterations across days.
 
-Submission = email to `kibo.kz.contact.01@gmail.com`, subject `Software Engineering - TSIS #01 - <Surname Name>` (NOT to z.aldamuratov@kbtu.kz), with:
+Submission = email to the course submission address given in the brief (p.51–53), subject `Software Engineering - TSIS #01 - <Surname Name>`, with:
 `01_Report.pdf`, `02_Source` (GitHub link), `03_AI_Evidence.pdf`, `04_Demo.txt`.
 
 ---

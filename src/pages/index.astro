@@ -2,7 +2,7 @@
 // Root: send visitors to their browser language (kk / ru / en), defaulting to Kazakh.
 // Works without JS through the meta refresh and the visible links.
 import '../styles/global.css';
-import { languages, languageNames, pageUrl } from '../i18n';
+import { languages, languageNames, pageUrl, t } from '../i18n';
 ---
 <!doctype html>
 <html lang="kk">
@@ -10,7 +10,7 @@ import { languages, languageNames, pageUrl } from '../i18n';
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Әділхан Байтұрсын · Адильхан Байтурсын · Adilkhan Baitursyn</title>
-    <meta name="description" content="Personal website of Adilkhan Baitursyn — Қазақша, Русский, English." />
+    <meta name="description" content={t('kk').meta.root} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <script is:inline>
       (function () {
@@ -27,6 +27,7 @@ import { languages, languageNames, pageUrl } from '../i18n';
   </head>
   <body>
     <main id="main" class="not-found">
+      <h1>Әділхан Байтұрсын · Адильхан Байтурсын · Adilkhan Baitursyn</h1>
       <ul class="lang-choice">
         {languages.map((l) => <li><a href={pageUrl(l, 'home')} lang={l}>{languageNames[l].full}</a></li>)}
       </ul>
