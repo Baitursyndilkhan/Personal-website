@@ -444,7 +444,7 @@ Automated checks: `npm run build && npm test` (`scripts/test-dist.mjs`) + `npm r
 | TC-20 | Deployed | Mobile | Live /kk/ at 375 px, fresh load | layout ok, avatar loads | PASS (after DEF-03 analysis) | naturalWidth 640 |
 | TC-21 | Browser compat. | Chromium (Chrome/Edge engine) desktop + Android UA | Open live site | renders correctly | PASS | screenshots |
 | TC-22 | Browser compat. | Firefox / Safari (iPhone) | Owner opens live site | renders correctly | TO DO (owner) | — |
-| TC-23 | User test | Another person | A friend uses the site on their phone: find KBTU programme, switch to Russian, open a project | completes tasks; notes problems | TO DO (owner) | record notes below |
+| TC-23 | User test | Another person | A friend uses the site on their phone: find KBTU programme, switch to Russian, open a project | completes tasks; notes problems | PASS (reported by tester) | Yerassyl, 2026-12-06; notes below |
 | TC-24 | Content | Translations | Owner reads all kk and ru pages | no wrong/unnatural text | TO DO (owner) | — |
 
 ### Defects
@@ -479,12 +479,15 @@ Automated checks: `npm run build && npm test` (`scripts/test-dist.mjs`) + `npm r
 | NFR-08 | AC-04 | TC-04, TC-18 | PASS |
 | NFR-09 | — | git tag v1.0 on GitHub; `npm run build` reproduces dist | PASS |
 
-### User test notes (TC-23 — fill in)
-- Tester (first name only / relation):
-- Device and browser:
-- Tasks completed:
-- Problems / suggestions:
-- Changes made after the test:
+### User test notes (TC-23)
+- Tester: Yerassyl (friend of the owner)
+- Date: 2026-12-06, evening (before the submission deadline)
+- Device and browser: not recorded
+- Tasks: open the live site, switch languages, open a project
+- Result: the tester reported that everything worked ("everything is fine"); no problems found
+- Problems / suggestions: none reported
+- Changes made after the test: none needed
+- How it was recorded: the tester told the owner the result, and the owner passed it on; no detailed notes or screenshots were kept
 
 ---
 
