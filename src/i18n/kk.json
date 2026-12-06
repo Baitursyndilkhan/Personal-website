@@ -94,7 +94,7 @@
     "items": [
       { "name": "Web-Dev", "desc": "«Веб-бағдарламалау» курсының зертханалық жұмыстары (1–10 зертханалық).", "stack": "HTML · CSS · JavaScript", "url": "https://github.com/Baitursyndilkhan/Web-Dev" },
       { "name": "Database-labs", "desc": "«Деректер базасы» курсының зертханалық жұмыстары: SQL сұраулары, деректермен жұмыс және бонустық зертханалық.", "stack": "SQL", "url": "https://github.com/Baitursyndilkhan/Database-labs" },
-      { "name": "Осы сайт", "desc": "TSIS #01 үшін жасалған үш тілді жеке сайт, ЖИ-мен жұмыс құжатталған: талаптар, дизайн, тестілер және орналастыру.", "stack": "Astro · HTML · CSS", "url": "https://github.com/Baitursyndilkhan" }
+      { "name": "Осы сайт", "desc": "TSIS #01 үшін жасалған үш тілді жеке сайт, ЖИ-мен жұмыс құжатталған: талаптар, дизайн, тестілер және орналастыру.", "stack": "Astro · HTML · CSS", "url": "https://github.com/Baitursyndilkhan/Personal-website" }
     ]
   },
   "beyond": {
@@ -111,7 +111,7 @@
     "title": "Байланыс",
     "lead": "Жұмыстарымды көрудің және менімен байланысудың ең жақсы жолы — GitHub.",
     "links": [
-      { "label": "GitHub — Baitursyndilkhan", "url": "https://github.com/Baitursyndilkhan" }
+      { "label": "GitHub — Baitursyndilkhan", "url": "https://github.com/Baitursyndilkhan/Personal-website" }
     ],
     "privacyTitle": "Құпиялылық туралы мәлімдеме",
     "privacy": [

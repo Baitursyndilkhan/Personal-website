@@ -94,7 +94,7 @@
     "items": [
       { "name": "Web-Dev", "desc": "Лабораторные работы курса «Веб-разработка» (лабораторные 1–10).", "stack": "HTML · CSS · JavaScript", "url": "https://github.com/Baitursyndilkhan/Web-Dev" },
       { "name": "Database-labs", "desc": "Лабораторные работы курса «Базы данных»: SQL-запросы, работа с данными и бонусная лабораторная.", "stack": "SQL", "url": "https://github.com/Baitursyndilkhan/Database-labs" },
-      { "name": "Этот сайт", "desc": "Трёхъязычный личный сайт для TSIS #01 с задокументированной работой с ИИ: требования, дизайн, тесты и развёртывание.", "stack": "Astro · HTML · CSS", "url": "https://github.com/Baitursyndilkhan" }
+      { "name": "Этот сайт", "desc": "Трёхъязычный личный сайт для TSIS #01 с задокументированной работой с ИИ: требования, дизайн, тесты и развёртывание.", "stack": "Astro · HTML · CSS", "url": "https://github.com/Baitursyndilkhan/Personal-website" }
     ]
   },
   "beyond": {
@@ -111,7 +111,7 @@
     "title": "Контакты",
     "lead": "Лучший способ увидеть мои работы и связаться со мной — GitHub.",
     "links": [
-      { "label": "GitHub — Baitursyndilkhan", "url": "https://github.com/Baitursyndilkhan" }
+      { "label": "GitHub — Baitursyndilkhan", "url": "https://github.com/Baitursyndilkhan/Personal-website" }
     ],
     "privacyTitle": "Заявление о конфиденциальности",
     "privacy": [
