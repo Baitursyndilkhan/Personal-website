@@ -1451,6 +1451,12 @@ Automated checks: <code>npm run build &amp;&amp; npm test</code> (<code>scripts/
    while Google DNS (8.8.8.8) returned InfinityFree's server (185.27.134.97). InfinityFree warns this can take up to 72 h.</li>
 <li>Free plan: no server-side language negotiation needed (static site), daily hit limits apply.</li>
 </ol>
+<h3>v1.1 redeploy (2026-12-06, evening)</h3>
+<ul>
+<li>Uploading the full <code>site-v1.1.zip</code> with File Manager "Zip &amp; Extract" failed ("Invalid response from server"), and the live site stayed on v1.0.</li>
+<li>Fix: a smaller zip with only the 22 files that changed since v1.0 (18 language pages, root <code>index.html</code>, <code>404.html</code>, <code>.htaccess</code>, one CSS file; 63 KB). It extracted successfully.</li>
+<li>Verified on the live site, bypassing the browser cache: all 18 language pages return 200 with the correct <code>lang</code> and the v1.1 stylesheet; the root page and 404 have one <code>&lt;h1&gt;</code>; the privacy text mentions the host's technical cookie; the <code>Strict-Transport-Security</code> header is sent; the avatar loads. Kazakh contact page checked visually at 375 px.</li>
+</ul>
 <hr />
 <h1>6. Reflection</h1>
 <h2>Reflection (DRAFT — edit into your own words before submitting)</h2>
